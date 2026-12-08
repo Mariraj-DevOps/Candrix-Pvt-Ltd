@@ -4,9 +4,10 @@ Everything needed to present Candrix before and after registration.
 
 | What | Where |
 |---|---|
-| Website (home + 3 case studies + company profile) | `index.html`, `work/`, `company-profile.html` |
+| Website (React app: home + 3 case studies) | `src/` (pages in `src/pages/`, copy in `src/data/content.js`) |
+| Printable company profile | `company-profile.html` |
 | Company profile PDF (7 pages, A4) | `public/candrix-company-profile.pdf` |
-| Logo as SVG (full, icon, dark-background versions) | `brand/` |
+| Logo as SVG (full, icon, dark-background versions, 3D source) | `brand/` |
 | Team portraits (straightened, premium backdrop) | `assets-src/team/*-royal.jpg` |
 | Project photos, drawings, video | `assets-src/project/` |
 | App screenshots | `assets-src/screens/` |
@@ -15,7 +16,14 @@ Everything needed to present Candrix before and after registration.
 
 ## Website
 
-A fast static site: Vite, Three.js (3D hero and an interactive, scroll-driven 3D model of the V.O.C. Port conference hall), GSAP and Lenis for smooth scrolling.
+A React 19 single-page app built with Vite:
+
+- **3D logo intro**: the Candrix mark is extruded from the traced SVG (`brand/candrix-icon-3d-source.svg`) with Three.js and assembles piece by piece when the site opens (`src/three/HeroLogo3D.jsx`).
+- **Motion**: `motion` for reveals, blur-to-sharp section openings, the "duo doors" transition and the stacked service cards; Lenis for smooth scrolling.
+- **3D hall walkthrough**: a scroll-driven model of the V.O.C. Port conference hall (`src/three/boardroom-scene.js`).
+- **Light theme** so the logo always shows in its true colours.
+
+Routes: `/`, `/work/voc-port-conference-hall`, `/work/geo-attendance-erp`, `/work/buildpilot-ai-stock`. `vercel.json` and `public/_redirects` send every route to `index.html`, so deep links work on Vercel and Netlify. On other hosts, add an equivalent rewrite rule.
 
 ```bash
 npm install
@@ -23,7 +31,7 @@ npm run dev        # local preview at http://localhost:5173
 npm run build      # production files in dist/
 ```
 
-Host `dist/` on any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages or cPanel hosting).
+Host `dist/` on any static host (Vercel, Netlify, Cloudflare Pages or cPanel hosting with a rewrite to `index.html`).
 
 To change photos, put the originals in `assets-src/` and run `node scripts/optimize-images.mjs`; it writes compressed WebP files to `public/images/` and copies the logos to `public/brand/`.
 

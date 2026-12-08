@@ -1,0 +1,53 @@
+import { Link } from 'react-router-dom';
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-top">
+          <div>
+            <img className="footer-logo" src="/brand/candrix-logo-full.svg" alt="Candrix — Engineering Smarter Spaces" />
+            <p>Smart spaces, connected buildings and the software that runs them.</p>
+            <p className="footer-addr">
+              24B, T.R. Naidu Street,
+              <br />
+              Thoothukudi 628002, Tamil Nadu
+            </p>
+          </div>
+          <div>
+            <h5>Practices</h5>
+            <ul>
+              <li><Link to="/#services">Smart Spaces &amp; AV</Link></li>
+              <li><Link to="/#services">Digital Twins</Link></li>
+              <li><Link to="/#services">Software &amp; Apps</Link></li>
+              <li><Link to="/#services">Infrastructure &amp; Cloud</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Work</h5>
+            <ul>
+              <li><Link to="/work/voc-port-conference-hall">V.O.C. Port Conference Hall</Link></li>
+              <li><Link to="/work/geo-attendance-erp">GPS Attendance ERP</Link></li>
+              <li><Link to="/work/buildpilot-ai-stock">BuildPilot</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Contact</h5>
+            <ul>
+              <li><a href="mailto:subashinioffcl@gmail.com">subashinioffcl@gmail.com</a></li>
+              <li><a href="mailto:marirajoffcl@gmail.com">marirajoffcl@gmail.com</a></li>
+              <li><a href="tel:+918056576125">+91 80565 76125</a></li>
+              <li><a href="tel:+916381073542">+91 63810 73542</a></li>
+              <li><a href="/company-profile.html">Company profile</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-giant" aria-hidden="true">CANDRIX</div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Candrix. All rights reserved.</span>
+          <span>Engineering Smarter Spaces</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

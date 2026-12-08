@@ -5,7 +5,7 @@
 | File | Use |
 |---|---|
 | `candrix-logo-full.svg` | Full logo with tagline, on white or ivory backgrounds |
-| `candrix-logo-full-reversed.svg` | Full logo on dark backgrounds (ink becomes champagne) |
+| `candrix-logo-full-reversed.svg` | Full logo on dark backgrounds (ink becomes champagne). Prefer the true-colour logo on an ivory or white surface; use this only when the background must be dark |
 | `candrix-icon.svg` | The "CX" mark alone: favicon, app icon, social avatar |
 | `candrix-icon-reversed.svg` | The mark on dark backgrounds |
 | `candrix-logo-original-canvas.svg` | Vector of the original artwork at its original 1536 × 1024 canvas |

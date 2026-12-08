@@ -54,15 +54,18 @@ p { margin: 0 0 10px; line-height: 1.6; font-size: 10.5pt; }
 .dark .folio { color: #6f7a74; }
 
 /* Cover */
-.cover { padding: 0; display: flex; flex-direction: column; }
+.cover { padding: 0; display: flex; flex-direction: column; background: radial-gradient(160mm 140mm at 75% 25%, #fffdf8, #fbf8f2 45%, #efe6d6); color: #1d2622; }
+.logo-plate { position: absolute; bottom: 22mm; right: 20mm; width: 78mm; padding: 6mm 7mm; border-radius: 6mm; background: #fbf8f2; }
+.logo-plate img { width: 100%; display: block; }
 .cover-top { padding: 22mm 20mm 0; }
 .cover-logo { width: 120mm; margin: 30mm auto 0; display: block; }
 .cover-title { padding: 0 20mm; margin-top: auto; }
-.cover-title h1 { font-size: 34pt; font-weight: 400; color: var(--champagne); }
-.cover-title p { color: #a8b0aa; max-width: 120mm; margin-top: 8px; }
-.cover-band { display: grid; grid-template-columns: repeat(4, 1fr); margin: 14mm 20mm 20mm; border-top: 1px solid rgba(238, 223, 199, 0.15); padding-top: 6mm; gap: 6mm; }
-.cover-band span { display: block; font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
-.cover-band strong { font: 400 11pt 'Outfit Variable', sans-serif; color: var(--champagne); }
+.cover-title h1 { font-size: 34pt; font-weight: 400; color: #303c37; }
+.cover-title h1 .gold, .cover-title h1 .serif { color: #9f7d52; }
+.cover-title p { color: #5d6862; max-width: 120mm; margin-top: 8px; }
+.cover-band { display: grid; grid-template-columns: repeat(4, 1fr); margin: 14mm 20mm 20mm; border-top: 1px solid rgba(48, 60, 55, 0.15); padding-top: 6mm; gap: 6mm; }
+.cover-band span { display: block; font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; color: #9f7d52; margin-bottom: 4px; }
+.cover-band strong { font: 400 11pt 'Outfit Variable', sans-serif; color: #303c37; }
 .cover-arc { position: absolute; width: 260mm; height: 260mm; right: -120mm; top: -80mm; border-radius: 50%; border: 1.2px solid rgba(222, 195, 156, 0.35); }
 .cover-arc.two { width: 300mm; height: 300mm; right: -150mm; top: -105mm; border-color: rgba(222, 195, 156, 0.15); }
 

@@ -1,11 +1,8 @@
 // Interactive 3D model of the V.O.C. Port conference hall, driven by scroll:
 // 0 the room · 1 displays rise · 2 microphones rise · 3 ceiling audio · 4 AV-over-IP + hybrid.
 import * as THREE from 'three';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
-gsap.registerPlugin(ScrollTrigger);
 
 const FT = 0.2; // 1 foot in scene units
 const GOLD = '#dec39c';
@@ -331,13 +328,11 @@ export function initBoardroom(section, { reduceMotion }) {
   };
 
   let activeStep = -1;
-  ScrollTrigger.create({
-    trigger: section,
-    start: 'top top',
-    end: 'bottom bottom',
-    scrub: true,
-    onUpdate: (self) => (state.progress = self.progress),
-  });
+  const readProgress = () => {
+    const r = section.getBoundingClientRect();
+    const span = r.height - window.innerHeight;
+    state.progress = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+  };
 
   function setStep(i) {
     if (i === activeStep) return;
@@ -358,15 +353,18 @@ export function initBoardroom(section, { reduceMotion }) {
   window.addEventListener('resize', resize);
 
   let visible = false;
-  new IntersectionObserver(([en]) => (visible = en.isIntersecting), { rootMargin: '200px' }).observe(section);
+  const io = new IntersectionObserver(([en]) => (visible = en.isIntersecting), { rootMargin: '200px' });
+  io.observe(section);
+  let raf = 0;
 
   const clock = new THREE.Clock();
   let speaker = 0;
   let speakerTimer = 0;
   function frame() {
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
     const dt = Math.min(clock.getDelta(), 0.05);
     if (!visible) return;
+    readProgress();
     const t = clock.elapsedTime;
     const p = state.progress;
     const seg = p * (shots.length - 1);
@@ -431,4 +429,18 @@ export function initBoardroom(section, { reduceMotion }) {
     renderer.render(scene, camera);
   }
   frame();
+
+  return () => {
+    cancelAnimationFrame(raf);
+    io.disconnect();
+    window.removeEventListener('resize', resize);
+    scene.traverse((o) => {
+      o.geometry?.dispose();
+      (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
+        m?.map?.dispose();
+        m?.dispose?.();
+      });
+    });
+    renderer.dispose();
+  };
 }

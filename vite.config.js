@@ -1,18 +1,16 @@
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 
-const page = (p) => resolve(import.meta.dirname, p);
-
 export default defineConfig({
+  plugins: [react()],
   build: {
     target: 'es2022',
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       input: {
-        home: page('index.html'),
-        voc: page('work/voc-port-conference-hall.html'),
-        attendance: page('work/geo-attendance-erp.html'),
-        buildpilot: page('work/buildpilot-ai-stock.html'),
-        profile: page('company-profile.html'),
+        app: resolve(import.meta.dirname, 'index.html'),
+        profile: resolve(import.meta.dirname, 'company-profile.html'),
       },
     },
   },
