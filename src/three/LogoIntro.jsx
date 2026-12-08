@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import svgSource from '../../brand/candrix-icon.svg?raw'; // the real mark: same shapes, gaps and gradient as the flat logo
+// candrix-icon.svg re-traced into clean outlines (same coordinates, real holes, no hair-thin
+// slits that break triangulation), so the 3D mark matches the flat logo exactly.
+import svgSource from '../../brand/candrix-icon-3d.svg?raw';
 import { reduceMotion } from '../lib/smooth.jsx';
 
 const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
@@ -41,7 +43,7 @@ function buildLogo(materials) {
   const tmp = new THREE.Color();
   data.paths.forEach((p) => {
     const fill = String(p.userData?.style?.fill || '');
-    const isGold = /gold/i.test(fill) || p.color.r > 0.6;
+    const isGold = /gold/i.test(fill) || p.color.r > 0.6; // #DEC39C in the 3D source
     SVGLoader.createShapes(p).forEach((shape) => {
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       shape.getPoints(8).forEach((v) => {
@@ -245,7 +247,7 @@ export default function LogoIntro() {
   return (
     <div className="logo-intro" ref={overlay} aria-hidden="true">
       <div className="logo-intro-stage" ref={stage}>
-        <img className="logo-intro-flat" ref={flat} src="/brand/candrix-icon.svg" alt="" />
+        <img className="logo-intro-flat" ref={flat} src="/brand/candrix-icon-reversed.svg" alt="" />
       </div>
       <div className="logo-intro-word" ref={word}>
         <b>CANDRI<span>X</span></b>

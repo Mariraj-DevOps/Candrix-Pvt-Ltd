@@ -53,3 +53,16 @@ enquiry through Gmail SMTP (nodemailer) to both founders, with the visitor as Re
 - Optional overrides: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_FROM`, `CONTACT_TO`
   (see `.env.example`).
 - If the service can't send, the form offers to open the visitor's email app instead.
+
+## Deploy on Render
+
+Create a **Web Service** (not a Static Site, so the contact-form email API runs too):
+
+| Setting | Value |
+| --- | --- |
+| Build Command | `npm install && npm run build` |
+| Start Command | `npm start` |
+| Environment | `SMTP_PASS` = Gmail App Password (others optional, see `.env.example`) |
+
+`npm start` runs `server.js`, which serves the built site from `dist/` (with deep links such as
+`/work/...` falling back to `index.html`) and handles `POST /api/contact`. Render sets `PORT` itself.
