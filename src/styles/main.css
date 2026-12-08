@@ -59,7 +59,9 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  /* clip (not hidden): hidden would make <body> a scroll container and break every
+     position: sticky scene (the doors, the conference-hall 3D story) */
+  overflow-x: clip;
 }
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
