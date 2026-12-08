@@ -6,6 +6,8 @@ import { Reveal, SplitLines, Arrow } from './ui.jsx';
 export default function Contact() {
   const [service, setService] = useState(CONTACT_SERVICES[0]);
   const [flash, setFlash] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [fallback, setFallback] = useState('');
   const msg = useRef(null);
   const lenis = useLenis();
 
@@ -22,9 +24,10 @@ export default function Contact() {
     return () => window.removeEventListener('candrix:ask', on);
   }, [lenis]);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
     const body = [
       `Name: ${f.get('name')}`,
       `Organisation: ${f.get('org') || '-'}`,
@@ -35,7 +38,24 @@ export default function Contact() {
       f.get('message'),
     ].join('\n');
     const subject = `Enquiry: ${service} (${f.get('name')})`;
-    window.location.href = `mailto:subashinioffcl@gmail.com,marirajoffcl@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:subashinioffcl@gmail.com,marirajoffcl@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(f), service }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error || 'send failed');
+      setStatus('sent');
+      form.reset();
+    } catch {
+      // the email service is unreachable: offer the visitor's own email app instead
+      setFallback(mailto);
+      setStatus('error');
+    }
   };
 
   return (
@@ -77,8 +97,18 @@ export default function Contact() {
           </select>
         </label>
         <label>Tell us about it<textarea ref={msg} name="message" rows="5" required /></label>
-        <button className="btn btn-dark" type="submit">Send enquiry <Arrow /></button>
-        <small>Sending opens your email app with the details filled in.</small>
+        {/* honeypot for bots; hidden from people and screen readers */}
+        <input name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" className="hp" />
+        <button className="btn btn-dark" type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Send enquiry'} <Arrow />
+        </button>
+        <small className={`form-status ${status}`} role="status" aria-live="polite">
+          {status === 'sent' && 'Thank you! Your enquiry has been sent. We usually reply within one working day.'}
+          {status === 'error' && (
+            <>Sorry, we couldn’t send that just now. <a href={fallback}>Send it from your email app instead</a>.</>
+          )}
+          {(status === 'idle' || status === 'sending') && 'We reply from our team inbox, usually within one working day.'}
+        </small>
       </Reveal>
     </div>
   );

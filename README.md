@@ -41,3 +41,15 @@ To change photos, put the originals in `assets-src/` and run `node scripts/optim
 
 - After incorporation: registered company name, CIN and GSTIN in the footer and the company profile.
 - Optional: a company domain and email (e.g. `hello@candrix.in`) to replace the founders' personal emails in the contact section.
+
+## Contact form email
+
+The "Send enquiry" form posts to `api/contact.js`, a Vercel serverless function that sends the
+enquiry through Gmail SMTP (nodemailer) to both founders, with the visitor as Reply-To.
+
+- SMTP host, port, user and sender (`cxndy.mee@gmail.com`) are set in `api/contact.js`.
+- The Gmail **App Password is not in the code**. On Vercel: Project → Settings → Environment
+  Variables → add `SMTP_PASS` = the 16-character App Password, then redeploy.
+- Optional overrides: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_FROM`, `CONTACT_TO`
+  (see `.env.example`).
+- If the service can't send, the form offers to open the visitor's email app instead.

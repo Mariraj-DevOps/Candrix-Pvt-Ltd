@@ -651,3 +651,10 @@ html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* contact form send states */
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-form button[disabled] { opacity: 0.7; cursor: progress; }
+.form-status.sent { color: #2f7a55; font-weight: 500; }
+.form-status.error { color: #a4442f; }
+.form-status.error a { text-decoration: underline; }
