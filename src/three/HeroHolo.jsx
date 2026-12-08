@@ -18,13 +18,22 @@ const MINT = new THREE.Color('#7fe0bd');
 const BG = new THREE.Color('#08100d');
 
 export const HOLO_SERVICES = [
-  { id: '01', name: 'Smart Boardrooms & AV', stat: '22 seats · 1 iPad', floor: 3 },
-  { id: '02', name: 'Digital Twin', stat: 'Live 3D model', floor: 11 },
-  { id: '03', name: 'IoT & Energy', stat: '24.1 °C · 68% occ.', floor: 7 },
-  { id: '04', name: 'ERP & Mobile Apps', stat: 'GPS attendance', floor: 5 },
-  { id: '05', name: 'Network & Cloud', stat: '1 Gbps · 99.98%', floor: 1 },
-  { id: '06', name: '3D / BIM Progress', stat: 'Floor 9 · 72%', floor: 9 },
+  { id: '01', name: 'Smart Boardrooms & AV', stat: '22 seats · 1 iPad', floor: 3, practice: 'av' },
+  { id: '02', name: 'Digital Twin', stat: 'Live 3D model', floor: 11, practice: 'twin' },
+  { id: '03', name: 'IoT & Energy', stat: '24.1 °C · 68% occ.', floor: 7, practice: 'twin' },
+  { id: '04', name: 'ERP & Mobile Apps', stat: 'GPS attendance', floor: 5, practice: 'soft' },
+  { id: '05', name: 'Network & Cloud', stat: '1 Gbps · 99.98%', floor: 1, practice: 'infra' },
+  { id: '06', name: '3D / BIM Progress', stat: 'Floor 9 · 72%', floor: 9, practice: 'twin' },
 ];
+
+/** Glide to a practice card in the Services section. */
+function openPractice(key) {
+  const card = document.querySelector(`.practice-${key}`);
+  const target = card?.closest('.stack-slot') || card || document.getElementById('services');
+  const lenis = window.__lenis;
+  if (lenis && target) { lenis.start(); lenis.scrollTo(target, { offset: -90, duration: 1.6, force: true }); }
+  else target?.scrollIntoView({ behavior: 'smooth' });
+}
 
 const FLOORS = 16;
 const FH = 0.5; // floor height
@@ -91,6 +100,7 @@ function glassMaterial(color, opacity) {
 export default function HeroHolo({ className = '' }) {
   const mount = useRef(null);
   const labels = useRef([]);
+  const hint = useRef(null);
 
   useEffect(() => {
     const el = mount.current;
@@ -277,7 +287,7 @@ export default function HeroHolo({ className = '' }) {
       // orbit ring at that height (faint)
       const orbit = ring(r, GOLD_DEEP, 0.8, 0.14, true, y);
       nodes.add(orbit);
-      return { g, oct, glow, curve, pulse, link, phase: Math.random() };
+      return { g, oct, glow, curve, pulse, link, phase: Math.random(), heat: 0, pt: 0, sx: -1e4, sy: -1e4, front: false };
     });
 
     // ---------- rising data particles ----------
@@ -299,6 +309,7 @@ export default function HeroHolo({ className = '' }) {
     composer.addPass(new RenderPass(scene, camera));
     const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.4, 0.55);
     composer.addPass(bloom);
+    let bloomBase = 0.55; // resting bloom; a tap surge adds to it
     composer.addPass(new OutputPass());
 
     let layout = { x: 0, scale: 1 };
@@ -316,7 +327,7 @@ export default function HeroHolo({ className = '' }) {
       const wide = w / h > 1.05;
       layout = wide ? { x: 0, y: 0, dist: 23 } : { x: 0, y: 0, dist: 33 };
       // small screens: bloom spreads further at low resolution, so keep it gentle
-      bloom.strength = wide ? 0.55 : 0.28;
+      bloomBase = bloom.strength = wide ? 0.55 : 0.28;
       glassScale = wide ? 1 : 0.6;
       // shift the projection so the tower stands in the right half on desktop, centred on mobile
       if (wide) camera.setViewOffset(w, h, -w * 0.24, 0, w, h);
@@ -326,9 +337,69 @@ export default function HeroHolo({ className = '' }) {
     ro.observe(el);
     resize();
 
+    // ---------- interaction: drag to spin, hover/tap nodes, tap the tower for a power surge ----------
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    const onMove = (e) => { pointer.tx = (e.clientX / innerWidth) * 2 - 1; pointer.ty = (e.clientY / innerHeight) * 2 - 1; };
-    window.addEventListener('pointermove', onMove, { passive: true });
+    const hero = el.closest('.hero') || el;
+    const ix = {
+      yaw: 0, vel: 0, dragging: false, id: -1, lastX: 0, lastT: 0, downX: 0, downY: 0, moved: 0,
+      px: -1e4, py: -1e4, hovered: -1, boost: 0, scan: 0, used: false,
+    };
+    const local = (e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const inZone = (x, y) => {
+      if (x < 0 || y < 0 || x > el.clientWidth || y > el.clientHeight) return false;
+      return el.clientWidth < 760 ? true : x > el.clientWidth * 0.4; // desktop: the tower side only
+    };
+    const markUsed = () => { if (!ix.used) { ix.used = true; hint.current?.classList.add('gone'); } };
+    const onMove = (e) => {
+      pointer.tx = (e.clientX / innerWidth) * 2 - 1; pointer.ty = (e.clientY / innerHeight) * 2 - 1;
+      [ix.px, ix.py] = local(e);
+      if (ix.dragging && e.pointerId === ix.id) {
+        const now = performance.now();
+        const d = ((e.clientX - ix.lastX) / Math.max(320, el.clientWidth)) * 5.5;
+        ix.yaw += d;
+        ix.vel = Math.max(-7, Math.min(7, d / Math.max(0.008, (now - ix.lastT) / 1000)));
+        ix.lastX = e.clientX; ix.lastT = now;
+        ix.moved = Math.max(ix.moved, Math.hypot(e.clientX - ix.downX, e.clientY - ix.downY));
+        if (ix.moved > 6) markUsed();
+      }
+      const over = !ix.dragging && inZone(ix.px, ix.py) && !e.target.closest?.('a, button');
+      hero.style.cursor = ix.dragging ? 'grabbing' : ix.hovered >= 0 && over ? 'pointer' : over ? 'grab' : '';
+    };
+    const onDown = (e) => {
+      if (!started || e.button > 0 || e.target.closest?.('a, button, input, textarea, select')) return;
+      const [x, y] = local(e);
+      if (!inZone(x, y)) return;
+      Object.assign(ix, { dragging: true, id: e.pointerId, lastX: e.clientX, lastT: performance.now(), downX: e.clientX, downY: e.clientY, moved: 0, vel: 0 });
+      [ix.px, ix.py] = [x, y];
+    };
+    const onUp = (e) => {
+      if (!ix.dragging || e.pointerId !== ix.id) return;
+      ix.dragging = false;
+      hero.style.cursor = '';
+      if (e.type === 'pointercancel' || ix.moved > 8) return; // it was a drag (or the page scrolled)
+      // a tap: open the nearest service node, or set off a surge through the tower
+      [ix.px, ix.py] = local(e);
+      const hit = pickNode(e.pointerType === 'touch' ? 48 : 34);
+      markUsed();
+      if (hit >= 0) openPractice(HOLO_SERVICES[hit].practice);
+      else { ix.boost = 1; ix.vel += (Math.random() < 0.5 ? -1 : 1) * 2.2; }
+    };
+    hero.addEventListener('pointermove', onMove, { passive: true });
+    hero.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    hero.style.touchAction = 'pan-y'; // vertical swipes still scroll the page; sideways ones spin the tower
+
+    // nearest node to the pointer in screen space (front-facing ones only)
+    const pickNode = (radius) => {
+      let best = -1, bd = radius;
+      nodeObjs.forEach((n, i) => {
+        if (!n.front) return;
+        const d = Math.hypot(n.sx - ix.px, n.sy - ix.py);
+        if (d < bd) { bd = d; best = i; }
+      });
+      return best;
+    };
     let visible = true;
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     io.observe(el);
@@ -359,7 +430,13 @@ export default function HeroHolo({ className = '' }) {
       camera.position.set(Math.sin(camA) * dist, 8.5 + pointer.y * -1.2 + sc * 3, Math.cos(camA) * dist);
       camera.lookAt(0, 4.3 + sc * 1.5, 0);
 
-      spin.rotation.y = t * 0.12;
+      // drag + inertia on top of the slow idle turn; a tap surge speeds everything up briefly
+      if (!ix.dragging) { ix.yaw += ix.vel * dt; ix.vel *= Math.exp(-dt * 2.2); }
+      ix.boost = Math.max(0, ix.boost - dt * 0.7);
+      const surge = ix.boost * ix.boost;
+      spin.rotation.y = t * 0.12 + ix.yaw;
+      bloom.strength = bloomBase + surge * 0.7;
+      ix.hovered = ix.dragging || ix.px < -1e3 ? -1 : pickNode(34);
       arcs.rotation.y = -t * 0.35;
       ticks.rotation.y = t * 0.08;
       rings[1].rotation.y = t * 0.2;
@@ -368,7 +445,8 @@ export default function HeroHolo({ className = '' }) {
       lineMats.forEach((m) => { if (m.dashed) m.dashOffset = -t * 0.6; });
 
       // floors rise into place one after another, then the scanner sweeps upward
-      const scanY = ((t * 0.55) % (FLOORS * FH + 1.4)) - 0.4;
+      ix.scan += dt * 0.55 * (1 + surge * 4);
+      const scanY = (ix.scan % (FLOORS * FH + 1.4)) - 0.4;
       floors.forEach((f) => {
         const k = smoothstep(f.userData.i / FLOORS * 0.85, f.userData.i / FLOORS * 0.85 + 0.15, built);
         f.position.y = f.userData.base + (1 - k) * 2.5;
@@ -392,7 +470,7 @@ export default function HeroHolo({ className = '' }) {
       // particles drift upward
       const arr = pg.attributes.position.array;
       for (let i = 0; i < N; i++) {
-        arr[i * 3 + 1] += spd[i] * dt;
+        arr[i * 3 + 1] += spd[i] * dt * (1 + surge * 6);
         if (arr[i * 3 + 1] > 9) arr[i * 3 + 1] = 0;
       }
       pg.attributes.position.needsUpdate = true;
@@ -403,12 +481,16 @@ export default function HeroHolo({ className = '' }) {
         n.oct.rotation.y = t * 1.2 + i;
         n.oct.rotation.x = t * 0.7;
         n.g.position.y = HOLO_SERVICES[i].floor * FH + 0.3 + Math.sin(t * 1.3 + i) * 0.08;
-        n.glow.material.opacity = 0.55 + 0.35 * Math.sin(t * 2 + i);
-        const u = (t * 0.45 + n.phase) % 1;
+        const hot = ix.hovered === i;
+        n.heat += ((hot ? 1 : 0) - n.heat) * Math.min(1, dt * 10);
+        n.g.scale.setScalar(1 + n.heat * 0.9 + surge * 0.3);
+        n.glow.material.opacity = Math.min(1, 0.55 + 0.35 * Math.sin(t * 2 + i) + n.heat * 0.5);
+        n.pt += dt * (0.45 + n.heat * 1.4 + surge * 1.5);
+        const u = (n.pt + n.phase) % 1;
         n.curve.getPoint(u, n.pulse.position);
         const show = smoothstep(0.6, 1, built);
         n.pulse.material.opacity = show * Math.sin(u * Math.PI);
-        n.link.material.opacity = 0.55 * show;
+        n.link.material.opacity = Math.min(1, (0.55 + n.heat * 0.45) * show);
         n.g.visible = show > 0.01;
         const lab = labels.current[i];
         if (lab) {
@@ -420,7 +502,9 @@ export default function HeroHolo({ className = '' }) {
           const towerDist = new THREE.Vector3(0, 4, 0).sub(camera.position).length();
           const front = depth < towerDist + 0.5 ? 1 : 0.28;
           lab.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-          lab.style.opacity = (show * front).toFixed(2);
+          lab.style.opacity = (show * Math.max(front, n.heat)).toFixed(2);
+          n.sx = x; n.sy = y; n.front = front > 0.5 && show > 0.5;
+          lab.classList.toggle('hot', ix.hovered === i);
           lab.dataset.side = x > w - 260 ? 'l' : 'r';
         }
       });
@@ -435,7 +519,12 @@ export default function HeroHolo({ className = '' }) {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
-      window.removeEventListener('pointermove', onMove);
+      hero.removeEventListener('pointermove', onMove);
+      hero.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      hero.style.cursor = '';
+      hero.style.touchAction = '';
       window.removeEventListener('candrix:intro-done', onIntro);
       scene.traverse((o) => {
         o.geometry?.dispose();
@@ -452,6 +541,7 @@ export default function HeroHolo({ className = '' }) {
   return (
     <div ref={mount} className={`holo ${className}`} aria-hidden="true">
       <div className="holo-canvas" />
+      <div className="holo-hint" ref={hint}><i />Drag to spin · tap a service</div>
       <div className="holo-labels">
         {HOLO_SERVICES.map((s, i) => (
           <div className="holo-label" key={s.id} ref={(n) => (labels.current[i] = n)}>
