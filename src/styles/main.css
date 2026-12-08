@@ -107,17 +107,21 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 500; lette
 .nav.hidden { transform: translateY(-130%); }
 .nav-inner {
   pointer-events: auto; display: flex; align-items: center; gap: 28px; padding: 10px 12px 10px 18px; border-radius: 999px;
-  background: rgba(251, 248, 242, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  /* warm ivory, nearly opaque: the cream the logo was drawn on, so its ink and gold read
+     true even over the dark hero (a see-through pill turned muddy grey there) */
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.96), rgba(248, 241, 228, 0.94));
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px -18px rgba(8, 16, 13, 0.45), inset 0 0 0 1px rgba(203, 169, 124, 0.45);
   transition: background 0.5s, box-shadow 0.5s, backdrop-filter 0.5s;
 }
 .nav.scrolled .nav-inner, .nav.open .nav-inner {
-  background: rgba(251, 248, 242, 0.72); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: 0 10px 40px -18px rgba(29, 38, 34, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 10px 40px -18px rgba(29, 38, 34, 0.35), inset 0 0 0 1px rgba(203, 169, 124, 0.5);
 }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand img { width: 46px; height: auto; }
 .brand-word { font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: 0.16em; color: var(--ink); }
-.brand-word b { font-weight: 600; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-word b { font-weight: 600; background: linear-gradient(135deg, #9f7d52 0%, #b8925f 45%, #cba97c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .nav-links { display: flex; gap: 6px; list-style: none; margin: 0 0 0 auto; padding: 0; }
 .nav-links a { display: block; padding: 8px 14px; border-radius: 999px; font-size: 15px; color: var(--ink); transition: background 0.3s; }
 .nav-links a:hover { background: rgba(48, 60, 55, 0.07); }
@@ -148,6 +152,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 500; lette
 .logo-intro.done { opacity: 0; pointer-events: none; }
 .logo-intro-stage { position: absolute; inset: 0; will-change: transform; }
 .logo-intro-stage canvas { width: 100% !important; height: 100% !important; }
+/* the real flat logo, laid exactly over the 3D one and cross-faded in during the flight,
+   so the mark lands in the nav in its true colours */
+.logo-intro-flat { position: absolute; max-width: none; opacity: 0; pointer-events: none; }
 .logo-intro-word { position: absolute; left: 0; right: 0; bottom: 7vh; text-align: center; opacity: 0; transform: translateY(20px); filter: blur(8px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), filter 0.7s; pointer-events: none; }
 .logo-intro-word.on { opacity: 1; transform: none; filter: none; }
 .logo-intro-word b { display: block; font-family: var(--font-display); font-size: clamp(28px, 4vw, 42px); letter-spacing: 0.32em; font-weight: 600; color: var(--ink); }

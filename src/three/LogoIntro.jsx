@@ -70,6 +70,7 @@ export default function LogoIntro() {
   const overlay = useRef(null);
   const stage = useRef(null);
   const word = useRef(null);
+  const flat = useRef(null);
 
   useEffect(() => {
     if (reduceMotion) { finishIntro(); return; }
@@ -87,8 +88,8 @@ export default function LogoIntro() {
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMapping = THREE.NeutralToneMapping; // keeps brand hues (ACES washed the ink to grey)
+    renderer.toneMappingExposure = 1.0;
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -102,9 +103,9 @@ export default function LogoIntro() {
     rim.position.set(-6, 2, -4);
     scene.add(key, rim, new THREE.AmbientLight(0xffffff, 0.25));
 
-    const gold = new THREE.MeshPhysicalMaterial({ color: 0xcfa468, metalness: 1, roughness: 0.36, clearcoat: 0.2, clearcoatRoughness: 0.3, envMapIntensity: 0.62 });
-    const goldSide = gold.clone(); goldSide.color = new THREE.Color(0xa8824f);
-    const ink = new THREE.MeshStandardMaterial({ color: 0x182a22, roughness: 0.5, envMapIntensity: 0.22 });
+    const gold = new THREE.MeshPhysicalMaterial({ color: 0xd8bd94, metalness: 0.55, roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.3, envMapIntensity: 0.5 });
+    const goldSide = gold.clone(); goldSide.color = new THREE.Color(0xb39268);
+    const ink = new THREE.MeshStandardMaterial({ color: 0x18221e, roughness: 0.7, envMapIntensity: 0.04 });
     const inkSide = ink.clone(); inkSide.color = new THREE.Color(0x141b18);
     const { holder, pieces } = buildLogo({ gold, goldSide, ink, inkSide });
     const tilt = new THREE.Group();
@@ -179,10 +180,15 @@ export default function LogoIntro() {
       if (!flight && t >= ASSEMBLED_AT + HOLD) {
         const target = document.getElementById('nav-mark')?.getBoundingClientRect();
         const r = logoRect();
+        // The flat SVG has padding round the mark: measured against the render, its box is
+        // 1.116x the drawn width and centred 1.6% to the right. Lay it exactly over the 3D
+        // mark, and fly that box so it lands precisely on the nav icon (same SVG).
+        const fw = r.w * 1.116, fx = r.x + r.w * 0.016, fy = r.y;
+        const fl = flat.current;
+        if (fl) { fl.style.width = `${fw}px`; fl.style.left = `${fx - fw / 2}px`; fl.style.top = `${fy - (fw * 3030) / 4080 / 2}px`; }
         if (target && target.width) {
-          const ox = r.x, oy = r.y;
-          flight = { dx: target.left + target.width / 2 - ox, dy: target.top + target.height / 2 - oy, k: target.width / r.w, ox, oy, t0: t };
-          el.style.transformOrigin = `${ox}px ${oy}px`;
+          flight = { dx: target.left + target.width / 2 - fx, dy: target.top + target.height / 2 - fy, k: target.width / fw, t0: t };
+          el.style.transformOrigin = `${fx}px ${fy}px`;
         } else flight = { dx: 0, dy: 0, k: 0.2, ox: 0, oy: 0, t0: t };
         ov.classList.add('flying');
         document.documentElement.classList.add('intro-flying');
@@ -192,6 +198,10 @@ export default function LogoIntro() {
         const u = easeInOutCubic(Math.min(1, (t - flight.t0) / FLY));
         const k = 1 + (flight.k - 1) * u;
         el.style.transform = `translate(${flight.dx * u}px, ${flight.dy * u}px) scale(${k})`;
+        // cross-fade 3D -> true-colour flat mark over the first half of the glide
+        const x = Math.min(1, (t - flight.t0) / (FLY * 0.5));
+        renderer.domElement.style.opacity = String(1 - x);
+        if (flat.current) flat.current.style.opacity = String(x);
         if (u >= 1) end();
       }
       renderer.render(scene, camera);
@@ -218,7 +228,9 @@ export default function LogoIntro() {
   if (gone) return null;
   return (
     <div className="logo-intro" ref={overlay} aria-hidden="true">
-      <div className="logo-intro-stage" ref={stage} />
+      <div className="logo-intro-stage" ref={stage}>
+        <img className="logo-intro-flat" ref={flat} src="/brand/candrix-icon.svg" alt="" />
+      </div>
       <div className="logo-intro-word" ref={word}>
         <b>CANDRI<span>X</span></b>
         <small>Engineering Smarter Spaces</small>
