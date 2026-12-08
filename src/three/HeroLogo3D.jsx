@@ -34,8 +34,8 @@ export default function HeroLogo3D({ onAssembled, className = '' }) {
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
     camera.position.set(0, 0, 14);
 
-    const key = new THREE.DirectionalLight(0xfff3e0, 1.6);
-    key.position.set(4, 6, 8);
+    const key = new THREE.DirectionalLight(0xfff3e0, 1.15);
+    key.position.set(6, 7, 5);
     scene.add(key);
     const rim = new THREE.DirectionalLight(0xffe2b8, 1.4);
     rim.position.set(-6, 2, -4);
@@ -43,7 +43,7 @@ export default function HeroLogo3D({ onAssembled, className = '' }) {
     scene.add(new THREE.AmbientLight(0xffffff, 0.25));
 
     const gold = new THREE.MeshPhysicalMaterial({
-      color: 0xcfa468, metalness: 1, roughness: 0.32, clearcoat: 0.25, clearcoatRoughness: 0.3, envMapIntensity: 0.85,
+      color: 0xcfa468, metalness: 1, roughness: 0.36, clearcoat: 0.2, clearcoatRoughness: 0.3, envMapIntensity: 0.62,
     });
     const goldSide = gold.clone();
     goldSide.color = new THREE.Color(0xa8824f);
@@ -161,7 +161,7 @@ export default function HeroLogo3D({ onAssembled, className = '' }) {
       pointer.x += (pointer.tx - pointer.x) * 0.05;
       pointer.y += (pointer.ty - pointer.y) * 0.05;
       const scrollK = Math.min(1, window.scrollY / window.innerHeight);
-      tilt.rotation.y = (1 - settle) * -0.9 + Math.sin(t * 0.4) * 0.12 * settle + pointer.x * 0.28 - scrollK * 0.6;
+      tilt.rotation.y = -0.32 + (1 - settle) * -0.6 + Math.sin(t * 0.4) * 0.12 * settle + pointer.x * 0.28 - scrollK * 0.6;
       tilt.rotation.x = Math.sin(t * 0.55) * 0.05 * settle + pointer.y * 0.16 + scrollK * 0.25;
       tilt.position.y = Math.sin(t * 0.8) * 0.08 * settle - scrollK * 0.6;
       // exploded-view on scroll: pieces drift apart in z
