@@ -59,7 +59,7 @@ export default function Nav() {
       <header className={`nav ${scrolled ? 'scrolled' : ''} ${open ? 'open' : ''}`}>
         <div className="container-wide nav-inner">
           <Link className="brand" to="/" aria-label="Candrix home" onClick={(e) => { setOpen(false); if (pathname === '/') { e.preventDefault(); scrollToId(lenis, null); } }}>
-            <img id="nav-mark" src="/brand/candrix-icon-reversed.svg" alt="" width="46" height="34" />
+            <img id="nav-mark" src="/brand/candrix-icon.svg" alt="" width="46" height="34" />
             <span className="brand-word">
               CANDRI<b>X</b>
             </span>

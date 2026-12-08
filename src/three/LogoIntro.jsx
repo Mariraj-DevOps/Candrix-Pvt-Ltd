@@ -247,7 +247,7 @@ export default function LogoIntro() {
   return (
     <div className="logo-intro" ref={overlay} aria-hidden="true">
       <div className="logo-intro-stage" ref={stage}>
-        <img className="logo-intro-flat" ref={flat} src="/brand/candrix-icon-reversed.svg" alt="" />
+        <img className="logo-intro-flat" ref={flat} src="/brand/candrix-icon.svg" alt="" />
       </div>
       <div className="logo-intro-word" ref={word}>
         <b>CANDRI<span>X</span></b>
