@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import svgSource from '../../brand/candrix-icon-3d-source.svg?raw';
+import svgSource from '../../brand/candrix-icon.svg?raw'; // the real mark: same shapes, gaps and gradient as the flat logo
 import { reduceMotion } from '../lib/smooth.jsx';
 
 const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
@@ -17,14 +17,31 @@ function finishIntro() {
   window.dispatchEvent(new Event('candrix:intro-done'));
 }
 
-/** Extrude the Candrix mark from the traced SVG: one group per piece, so it can assemble. */
+// The mark's gold gradient (cxGoldIcon in candrix-icon.svg), mapped into the SVG's user space:
+// tan at the bottom-left rising to cream at the top. Baked into vertex colours so the 3D gold
+// carries both beiges exactly like the flat logo.
+const GOLD_P1 = [2925, 3720], GOLD_P2 = [3525, 1725];
+const GOLD_STOPS = [[0, '#C9A679'], [0.35, '#DABE96'], [0.75, '#EADBC2'], [1, '#EFE2CC']].map(([o, c]) => [o, new THREE.Color(c)]);
+const goldAt = (x, y, out) => {
+  const vx = GOLD_P2[0] - GOLD_P1[0], vy = GOLD_P2[1] - GOLD_P1[1];
+  const t = Math.min(1, Math.max(0, ((x - GOLD_P1[0]) * vx + (y - GOLD_P1[1]) * vy) / (vx * vx + vy * vy)));
+  for (let i = 1; i < GOLD_STOPS.length; i++) {
+    const [o1, c1] = GOLD_STOPS[i], [o0, c0] = GOLD_STOPS[i - 1];
+    if (t <= o1) return out.copy(c0).lerp(c1, (t - o0) / (o1 - o0));
+  }
+  return out.copy(GOLD_STOPS[GOLD_STOPS.length - 1][1]);
+};
+
+/** Extrude the Candrix mark from the real logo SVG: one group per piece, so it can assemble. */
 function buildLogo(materials) {
   const { gold, goldSide, ink, inkSide } = materials;
   const data = new SVGLoader().parse(svgSource);
   const logo = new THREE.Group();
   const pieces = [];
+  const tmp = new THREE.Color();
   data.paths.forEach((p) => {
-    const isGold = p.color.r > 0.6;
+    const fill = String(p.userData?.style?.fill || '');
+    const isGold = /gold/i.test(fill) || p.color.r > 0.6;
     SVGLoader.createShapes(p).forEach((shape) => {
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       shape.getPoints(8).forEach((v) => {
@@ -33,12 +50,19 @@ function buildLogo(materials) {
       });
       const cy = (minY + maxY) / 2;
       const area = (maxX - minX) * (maxY - minY);
-      if (cy > 3840 || area < 2500) return; // keep the mark, drop the wordmark and specks
-      const depth = isGold ? 150 : 110;
+      if (cy > 3840 || area < 400) return; // keep the mark, drop the wordmark and specks
+      const depth = isGold ? 120 : 100;
+      // bevel kept INSIDE the outline (bevelOffset = -bevelSize) so the thin gaps stay open
       const geo = new THREE.ExtrudeGeometry(shape, {
-        depth, curveSegments: 28, bevelEnabled: true, bevelThickness: 22, bevelSize: 14, bevelSegments: 6,
+        depth, curveSegments: 28, bevelEnabled: true, bevelThickness: 10, bevelSize: 5, bevelOffset: -5, bevelSegments: 4,
       });
-      geo.translate(0, 0, isGold ? -depth / 2 : -depth / 2 + 60);
+      if (isGold) {
+        const pos = geo.attributes.position;
+        const col = new Float32Array(pos.count * 3);
+        for (let i = 0; i < pos.count; i++) { goldAt(pos.getX(i), pos.getY(i), tmp); tmp.toArray(col, i * 3); }
+        geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      }
+      geo.translate(0, 0, isGold ? -depth / 2 : -depth / 2 + 40);
       geo.computeVertexNormals();
       const mesh = new THREE.Mesh(geo, isGold ? [gold, goldSide] : [ink, inkSide]);
       const g = new THREE.Group();
@@ -97,15 +121,15 @@ export default function LogoIntro() {
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
     camera.position.set(0, 0, 14);
-    const key = new THREE.DirectionalLight(0xfff3e0, 1.15);
+    const key = new THREE.DirectionalLight(0xffffff, 0.75); // neutral light: keep the logo's own colours
     key.position.set(6, 7, 5);
-    const rim = new THREE.DirectionalLight(0xffe2b8, 1.4);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.9);
     rim.position.set(-6, 2, -4);
-    scene.add(key, rim, new THREE.AmbientLight(0xffffff, 0.25));
+    scene.add(key, rim, new THREE.AmbientLight(0xffffff, 0.35));
 
-    const gold = new THREE.MeshPhysicalMaterial({ color: 0xd8bd94, metalness: 0.55, roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.3, envMapIntensity: 0.5 });
-    const goldSide = gold.clone(); goldSide.color = new THREE.Color(0xb39268);
-    const ink = new THREE.MeshStandardMaterial({ color: 0x18221e, roughness: 0.7, envMapIntensity: 0.04 });
+    const gold = new THREE.MeshPhysicalMaterial({ color: new THREE.Color().setScalar(0.5), vertexColors: true, metalness: 0.1, roughness: 0.6, clearcoat: 0.12, clearcoatRoughness: 0.45, envMapIntensity: 0.25 });
+    const goldSide = gold.clone(); goldSide.color = new THREE.Color().setScalar(0.34); // darker edges, same gradient
+    const ink = new THREE.MeshStandardMaterial({ color: 0x121c18, roughness: 0.75, envMapIntensity: 0.03 });
     const inkSide = ink.clone(); inkSide.color = new THREE.Color(0x141b18);
     const { holder, pieces } = buildLogo({ gold, goldSide, ink, inkSide });
     const tilt = new THREE.Group();
@@ -133,19 +157,6 @@ export default function LogoIntro() {
     };
     resize();
     window.addEventListener('resize', resize);
-
-    // screen-space rect of the assembled, face-on mark
-    const logoRect = () => {
-      const b = new THREE.Box3().setFromObject(holder);
-      const w = el.clientWidth, h = el.clientHeight;
-      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
-        const v = new THREE.Vector3(x, y, z).project(camera);
-        const sx = (v.x * 0.5 + 0.5) * w, sy = (-v.y * 0.5 + 0.5) * h;
-        x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
-      }
-      return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0 };
-    };
 
     let flight = null; // {dx, dy, k}
     let ended = false;
@@ -179,13 +190,18 @@ export default function LogoIntro() {
       if (t > ASSEMBLED_AT - 0.4) word.current?.classList.add('on');
       if (!flight && t >= ASSEMBLED_AT + HOLD) {
         const target = document.getElementById('nav-mark')?.getBoundingClientRect();
-        const r = logoRect();
-        // The flat SVG has padding round the mark: measured against the render, its box is
-        // 1.116x the drawn width and centred 1.6% to the right. Lay it exactly over the 3D
-        // mark, and fly that box so it lands precisely on the nav icon (same SVG).
-        const fw = r.w * 1.116, fx = r.x + r.w * 0.016, fy = r.y;
+        // The 3D mark is built from the same SVG as the flat logo, so project that SVG's
+        // viewBox corners (2640,840)-(6720,3870) at the front face: that is exactly where the
+        // flat <img> must sit to cover the render, and the box we fly onto the nav icon.
+        const logo = holder.children[0];
+        const toScreen = (x, y) => {
+          const v = logo.localToWorld(new THREE.Vector3(x, y, 60)).project(camera);
+          return [(v.x * 0.5 + 0.5) * el.clientWidth, (-v.y * 0.5 + 0.5) * el.clientHeight];
+        };
+        const [lx, ty] = toScreen(2640, 840), [rx, by] = toScreen(6720, 3870);
+        const fw = rx - lx, fx = (lx + rx) / 2, fy = (ty + by) / 2;
         const fl = flat.current;
-        if (fl) { fl.style.width = `${fw}px`; fl.style.left = `${fx - fw / 2}px`; fl.style.top = `${fy - (fw * 3030) / 4080 / 2}px`; }
+        if (fl) { fl.style.width = `${fw}px`; fl.style.left = `${lx}px`; fl.style.top = `${ty}px`; }
         if (target && target.width) {
           flight = { dx: target.left + target.width / 2 - fx, dy: target.top + target.height / 2 - fy, k: target.width / fw, t0: t };
           el.style.transformOrigin = `${fx}px ${fy}px`;
