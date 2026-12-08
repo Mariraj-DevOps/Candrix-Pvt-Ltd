@@ -46,6 +46,10 @@ html { -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+/* during a nav glide, drop the scroll-linked blurs so every frame stays cheap */
+html.is-gliding .stage-inner, html.is-gliding .stage-inner > div, html.is-gliding .practice,
+html.is-gliding .doors-reveal, html.is-gliding .cs-hero-bg { filter: none !important; }
+html.is-gliding .door { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 body {
   margin: 0;
   background: #d9ccb2;

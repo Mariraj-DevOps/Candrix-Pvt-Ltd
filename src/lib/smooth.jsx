@@ -33,13 +33,28 @@ export function SmoothScroll({ children }) {
   return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
 }
 
-/** Scroll to an element id (or the top) with Lenis when available. */
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/**
+ * Scroll to an element id (or the top) with Lenis when available.
+ * The glide gets longer with distance and eases in AND out, so long jumps read as a
+ * smooth travel rather than a snap. While gliding, html.is-gliding switches off the
+ * scroll-driven blur filters, which are far too heavy to repaint every frame of a fast scroll.
+ */
 export function scrollToId(lenis, id, opts = {}) {
   const el = id ? document.getElementById(id) : null;
   if (lenis) {
     lenis.start(); // never let a paused scroller swallow a navigation
     lenis.resize(); // re-measure: the page may have just changed (new route, images loaded)
-    lenis.scrollTo(el || 0, { offset: -10, duration: 1.4, force: true, ...opts });
+    const target = el ? el.getBoundingClientRect().top + window.scrollY - 10 : 0;
+    const dist = Math.abs(target - window.scrollY);
+    const duration = Math.min(2.2, Math.max(0.9, 0.7 + dist / 6000));
+    const root = document.documentElement;
+    root.classList.add('is-gliding');
+    clearTimeout(scrollToId.t);
+    const done = () => root.classList.remove('is-gliding');
+    scrollToId.t = setTimeout(done, (opts.duration ?? duration) * 1000 + 300);
+    lenis.scrollTo(el || 0, { offset: -10, duration, easing: easeInOutCubic, force: true, onComplete: done, ...opts });
   }
   else if (el) el.scrollIntoView({ behavior: 'smooth' });
   else window.scrollTo({ top: 0, behavior: 'smooth' });
