@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { PRACTICES } from '../data/content.js';
 import PracticeVisual from './PracticeVisuals.jsx';
@@ -11,20 +11,36 @@ export function askAbout(service, note) {
   window.dispatchEvent(new CustomEvent('candrix:ask', { detail: { service, note } }));
 }
 
+/** Cards only stack (and recede) on wide screens; on phones they simply scroll, always sharp. */
+function useStacked() {
+  const q = '(min-width: 861px)';
+  const [on, setOn] = useState(() => window.matchMedia(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const f = () => setOn(m.matches);
+    m.addEventListener('change', f);
+    return () => m.removeEventListener('change', f);
+  }, []);
+  return on;
+}
+
 function PracticeCard({ p, index, total }) {
   const ref = useRef(null);
   const [active, setActive] = useState(0);
   const last = index === total - 1;
+  const stacked = useStacked();
   // as the next card slides over, this one sinks back and softens
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, last ? 1 : 0.9]);
-  const blur = useTransform(scrollYProgress, [0, 0.9], ['blur(0px)', last ? 'blur(0px)' : 'blur(5px)']);
-  const dim = useTransform(scrollYProgress, [0, 1], [0, last ? 0 : 0.4]);
+  // Only recede once the next card is really covering this one (late in the scroll), so the
+  // "Ask about this" panel stays sharp while it is in the middle of the screen.
+  const scale = useTransform(scrollYProgress, [0.55, 1], [1, last ? 1 : 0.92]);
+  const blur = useTransform(scrollYProgress, [0.65, 1], ['blur(0px)', last ? 'blur(0px)' : 'blur(4px)']);
+  const dim = useTransform(scrollYProgress, [0.6, 1], [0, last ? 0 : 0.35]);
   const s = p.services[active];
 
   return (
     <div className="stack-slot" ref={ref} style={{ '--i': index }}>
-      <motion.article className={`practice practice-${p.key}`} style={reduceMotion ? undefined : { scale, filter: blur }}>
+      <motion.article className={`practice practice-${p.key}`} style={reduceMotion || !stacked ? undefined : { scale, filter: blur }}>
         <div className="practice-copy">
           <span className="practice-no">{p.no} / 04</span>
           <h3>{p.title}</h3>
@@ -65,7 +81,7 @@ function PracticeCard({ p, index, total }) {
             </button>
           </div>
         </div>
-        <motion.div className="practice-dim" style={{ opacity: dim }} />
+        {stacked && <motion.div className="practice-dim" style={{ opacity: dim }} />}
       </motion.article>
     </div>
   );
