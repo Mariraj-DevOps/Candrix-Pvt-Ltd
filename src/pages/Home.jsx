@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import HeroLogo3D from '../three/HeroLogo3D.jsx';
+import HeroHolo from '../three/HeroHolo.jsx';
 import Services from '../components/Services.jsx';
 import Leadership from '../components/Leadership.jsx';
 import Contact from '../components/Contact.jsx';
@@ -9,25 +9,27 @@ import { Reveal, SplitLines, Stage, DuoDoors, Counter, DeviceMockup, Arrow, ease
 import { HERO_STATS, MARQUEE, WORK, PROCESS, WHY } from '../data/content.js';
 import { useLenis, scrollToId, reduceMotion } from '../lib/smooth.jsx';
 
-function Hero() {
-  const [assembled, setAssembled] = useState(reduceMotion);
-  const [ready, setReady] = useState(reduceMotion);
-  const lenis = useLenis();
+function useIntroDone() {
+  const [done, setDone] = useState(() => reduceMotion || !!window.__introDone);
+  useEffect(() => {
+    if (done) return;
+    const on = () => setDone(true);
+    window.addEventListener('candrix:intro-done', on);
+    const fallback = setTimeout(on, 8000);
+    return () => { window.removeEventListener('candrix:intro-done', on); clearTimeout(fallback); };
+  }, [done]);
+  return done;
+}
 
-  useEffect(() => {
-    if (ready) return;
-    window.__lenis?.stop();
-    const fallback = setTimeout(() => setReady(true), 5000);
-    return () => clearTimeout(fallback);
-  }, [ready]);
-  useEffect(() => {
-    if (!assembled) return;
-    const t = setTimeout(() => setReady(true), 900);
-    return () => clearTimeout(t);
-  }, [assembled]);
-  useEffect(() => {
-    if (ready) (lenis || window.__lenis)?.start();
-  }, [ready, lenis]);
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => { const i = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(i); }, []);
+  return <>{now.toLocaleTimeString('en-GB', { hour12: false })} IST</>;
+}
+
+function Hero() {
+  const ready = useIntroDone();
+  const lenis = useLenis();
 
   const show = (d) => ({
     initial: { opacity: 0, y: 30, filter: 'blur(10px)' },
@@ -37,7 +39,20 @@ function Hero() {
 
   return (
     <section className={`hero ${ready ? 'ready' : 'intro'}`} id="top">
-      <div className="hero-glow" />
+      <HeroHolo />
+      <div className="hero-vignette" />
+      <div className="hud" aria-hidden="true">
+        <span className="hud-corner tl" /><span className="hud-corner tr" /><span className="hud-corner bl" /><span className="hud-corner br" />
+        <div className="hud-read top">
+          <span><i className="live" /> CANDRIX · SMART SPACE OS</span>
+          <span>THOOTHUKUDI · 8.76°N 78.13°E</span>
+        </div>
+        <div className="hud-read bottom">
+          <span>SYS <b>ONLINE</b></span>
+          <span>NODES <b>06</b></span>
+          <span><Clock /></span>
+        </div>
+      </div>
       <div className="container-wide hero-grid">
         <div className="hero-copy">
           <motion.span className="eyebrow" {...show(0)}>Engineering Smarter Spaces</motion.span>
@@ -55,11 +70,11 @@ function Hero() {
             that runs them, all from one team.
           </motion.p>
           <motion.div className="hero-ctas" {...show(0.5)}>
-            <a className="btn btn-dark" href="#work" onClick={(e) => { e.preventDefault(); scrollToId(lenis, 'work'); }}>
-              See our work <Arrow />
+            <a className="btn btn-gold" href="#services" onClick={(e) => { e.preventDefault(); scrollToId(lenis, 'services'); }}>
+              Explore services <Arrow />
             </a>
-            <a className="btn btn-ghost" href="#contact" onClick={(e) => { e.preventDefault(); scrollToId(lenis, 'contact'); }}>
-              Talk to us
+            <a className="btn btn-glass" href="#work" onClick={(e) => { e.preventDefault(); scrollToId(lenis, 'work'); }}>
+              See our work
             </a>
           </motion.div>
           <motion.dl className="hero-stats" {...show(0.65)}>
@@ -70,13 +85,6 @@ function Hero() {
               </div>
             ))}
           </motion.dl>
-        </div>
-        <div className="hero-visual">
-          <HeroLogo3D onAssembled={() => setAssembled(true)} />
-          <div className={`intro-word ${assembled && !ready ? 'on' : ''}`}>
-            <b>CANDRI<span>X</span></b>
-            <small>Engineering Smarter Spaces</small>
-          </div>
         </div>
       </div>
       <motion.div className="scroll-cue" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 1 }}>
@@ -198,10 +206,10 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
-      <Stage id="about" tone="light">
+      <Stage id="about" tone="champagne">
         <Manifesto />
       </Stage>
-      <Stage id="services" tone="ivory">
+      <Stage id="services" tone="forest">
         <Services />
       </Stage>
       <DuoDoors eyebrow="Selected work" title={<>Proof, not <em>promises</em>.</>} sub="A port authority’s conference hall and two platforms running on real sites." />
@@ -211,10 +219,10 @@ export default function Home() {
       <Stage id="approach" tone="dark">
         <Approach />
       </Stage>
-      <Stage id="leadership" tone="ivory">
+      <Stage id="leadership" tone="champagne">
         <Leadership />
       </Stage>
-      <Stage id="contact" tone="light">
+      <Stage id="contact" tone="forest">
         <Contact />
       </Stage>
     </>

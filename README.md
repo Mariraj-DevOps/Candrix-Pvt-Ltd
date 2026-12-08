@@ -18,10 +18,12 @@ Everything needed to present Candrix before and after registration.
 
 A React 19 single-page app built with Vite:
 
-- **3D logo intro**: the Candrix mark is extruded from the traced SVG (`brand/candrix-icon-3d-source.svg`) with Three.js and assembles piece by piece when the site opens (`src/three/HeroLogo3D.jsx`).
+- **3D logo intro**: the Candrix mark is extruded from the traced SVG (`brand/candrix-icon-3d-source.svg`), assembles piece by piece on a loading screen, then flies into the logo slot of the navigation bar (`src/three/LogoIntro.jsx`).
+- **Holographic hero**: a smart tower that builds floor by floor on a projector platform, scanned for progress, with Candrix's services orbiting it as live callouts, drawn in the logo's gold and a mint taken from its green (`src/three/HeroHolo.jsx`).
+- **Navigation**: always visible, highlights the section you are in, and jumps correctly between pages and sections.
 - **Motion**: `motion` for reveals, blur-to-sharp section openings, the "duo doors" transition and the stacked service cards; Lenis for smooth scrolling.
 - **3D hall walkthrough**: a scroll-driven model of the V.O.C. Port conference hall (`src/three/boardroom-scene.js`).
-- **Light theme** so the logo always shows in its true colours.
+- **Brand colours throughout**: forest-green, champagne and ivory sections with gold accents, and the logo always shown in its true colours on a light surface.
 
 Routes: `/`, `/work/voc-port-conference-hall`, `/work/geo-attendance-erp`, `/work/buildpilot-ai-stock`. `vercel.json` and `public/_redirects` send every route to `index.html`, so deep links work on Vercel and Netlify. On other hosts, add an equivalent rewrite rule.
 

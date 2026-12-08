@@ -4,6 +4,7 @@ import { SmoothScroll, useLenis, scrollToId } from './lib/smooth.jsx';
 import Nav from './components/Nav.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
+import LogoIntro from './three/LogoIntro.jsx';
 
 const VocCase = lazy(() => import('./pages/VocCase.jsx'));
 const ErpCase = lazy(() => import('./pages/ErpCase.jsx'));
@@ -22,11 +23,13 @@ function RouteEffects() {
   useEffect(() => {
     document.title = TITLES[pathname] || TITLES['/'];
     if (hash) {
-      // Wait a frame so the new page is in the DOM.
-      const t = setTimeout(() => scrollToId(lenis, hash.slice(1)), 120);
-      return () => clearTimeout(t);
+      // Wait for the page (lazy chunk + images) to lay out, then glide; re-aim once in case layout shifted.
+      const id = hash.slice(1);
+      const t1 = setTimeout(() => scrollToId(lenis, id), 150);
+      const t2 = setTimeout(() => scrollToId(lenis, id, { duration: 0.6 }), 1700);
+      return () => { clearTimeout(t1); clearTimeout(t2); };
     }
-    if (lenis) lenis.scrollTo(0, { immediate: true });
+    if (lenis) { lenis.start(); lenis.scrollTo(0, { immediate: true, force: true }); }
     else window.scrollTo(0, 0);
   }, [pathname, hash, lenis]);
   return null;
@@ -36,6 +39,7 @@ export default function App() {
   return (
     <SmoothScroll>
       <RouteEffects />
+      <LogoIntro />
       <Nav />
       <main>
         <Suspense fallback={<div className="page-fallback" />}>

@@ -12,43 +12,54 @@ const LINKS = [
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
   const lenis = useLenis();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    let last = 0;
-    const on = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-      setHidden(y > 400 && y > last + 4);
-      if (y < last - 4) setHidden(false);
-      last = y;
-    };
+    const on = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
 
+  // scroll-spy: highlight the section currently in the middle of the screen
+  useEffect(() => {
+    if (pathname !== '/') { setActive('work'); return; }
+    let io;
+    const t = setTimeout(() => {
+      io = new IntersectionObserver(
+        (entries) => entries.forEach((en) => en.isIntersecting && setActive(en.target.id)),
+        { rootMargin: '-45% 0px -50% 0px' },
+      );
+      ['top', 'about', 'services', 'work', 'approach', 'leadership', 'contact'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+    }, 300);
+    return () => { clearTimeout(t); io?.disconnect(); };
+  }, [pathname]);
+
   useEffect(() => {
     if (!lenis) return;
-    open ? lenis.stop() : lenis.start();
+    if (open) lenis.stop();
+    else if (window.__introDone) lenis.start();
   }, [open, lenis]);
 
   const go = (id) => (e) => {
     e.preventDefault();
     setOpen(false);
-    if (pathname === '/') scrollToId(lenis, id);
+    if (pathname === '/') requestAnimationFrame(() => scrollToId(lenis, id));
     else navigate(`/#${id}`);
   };
 
   return (
     <>
-      <header className={`nav ${scrolled ? 'scrolled' : ''} ${hidden && !open ? 'hidden' : ''} ${open ? 'open' : ''}`}>
+      <header className={`nav ${scrolled ? 'scrolled' : ''} ${open ? 'open' : ''}`}>
         <div className="container-wide nav-inner">
-          <Link className="brand" to="/" aria-label="Candrix home" onClick={() => setOpen(false)}>
-            <img src="/brand/candrix-icon.svg" alt="" width="46" height="34" />
+          <Link className="brand" to="/" aria-label="Candrix home" onClick={(e) => { setOpen(false); if (pathname === '/') { e.preventDefault(); scrollToId(lenis, null); } }}>
+            <img id="nav-mark" src="/brand/candrix-icon.svg" alt="" width="46" height="34" />
             <span className="brand-word">
               CANDRI<b>X</b>
             </span>
@@ -56,7 +67,7 @@ export default function Nav() {
           <ul className="nav-links">
             {LINKS.map(([id, label]) => (
               <li key={id}>
-                <a href={`/#${id}`} onClick={go(id)}>
+                <a href={`/#${id}`} onClick={go(id)} className={active === id ? 'active' : ''}>
                   {label}
                 </a>
               </li>
