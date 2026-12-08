@@ -798,3 +798,15 @@ section { position: relative; }
 @media (max-width: 860px) {
   .hero-canvas { opacity: 0.38; }
 }
+
+.leader-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.leader-links a {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid rgba(48, 60, 55, 0.14); background: rgba(255, 255, 255, 0.6);
+  font-size: 13.5px; color: var(--ink);
+  transition: border-color 0.3s, background 0.3s, transform 0.4s var(--ease-out);
+}
+.leader-links a:hover { border-color: var(--gold); background: #fff; transform: translateY(-2px); }
+.leader-links svg { width: 15px; height: 15px; color: var(--gold-700); }
+.contact-line a + a { margin-top: 2px; }

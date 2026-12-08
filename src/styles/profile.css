@@ -114,3 +114,4 @@ p { margin: 0 0 10px; line-height: 1.6; font-size: 10.5pt; }
 .contact-block div { padding-bottom: 4mm; border-bottom: 1px solid rgba(238, 223, 199, 0.1); }
 .contact-block span { display: block; font-size: 7.5pt; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
 .contact-block strong { font: 400 15pt 'Outfit Variable'; color: var(--champagne); }
+.pc { font-size: 9pt; color: var(--gold-700); margin-top: 3mm; }

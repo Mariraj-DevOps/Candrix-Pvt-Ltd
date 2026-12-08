@@ -63,7 +63,6 @@ Suggested main objects clause, to cover all 18 services: design, supply, install
 
 ## What to update on the website once registered
 
-1. Footer and company profile: full registered name, CIN, GSTIN, registered office address.
-2. Real contact email, phone/WhatsApp and office address (placeholders today: `hello@candrix.in`, `+91 00000 00000`).
-3. Leadership names: `[CEO Name]` and `[Director Name]`.
-4. Optional: Udyam and Startup India badges, and "™" on the logo.
+1. Footer and company profile: full registered name, CIN and GSTIN. The registered office can be the current address, 24B, T.R. Naidu Street, Thoothukudi 628002, if that is where the company is registered.
+2. Switch the contact emails from the founders' personal addresses to company addresses once the domain is set up.
+3. Optional: Udyam and Startup India badges, and "™" on the logo.

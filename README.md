@@ -29,8 +29,5 @@ To change photos, put the originals in `assets-src/` and run `node scripts/optim
 
 ## Still to fill in
 
-Search the HTML for these placeholders:
-
-- `[CEO Name]`, `[Director Name]` (also the Director's exact title: COO, CTO or Managing Director)
-- `hello@candrix.in`, `+91 00000 00000` (email, phone/WhatsApp, office address)
-- After incorporation: registered name, CIN and GSTIN in the footer and profile
+- After incorporation: registered company name, CIN and GSTIN in the footer and the company profile.
+- Optional: a company domain and email (e.g. `hello@candrix.in`) to replace the founders' personal emails in the contact section.
