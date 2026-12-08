@@ -58,7 +58,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Candrix. All rights reserved.</span>
-          <span>Engineering Smarter Spaces</span>
+          <span>Engineering Smarter Spaces <small className="build-tag" title="Site version">· v{__BUILD__}</small></span>
         </div>
       </div>
     </footer>

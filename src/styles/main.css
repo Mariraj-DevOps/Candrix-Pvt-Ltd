@@ -667,3 +667,5 @@ html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
 .form-status.sent { color: #2f7a55; font-weight: 500; }
 .form-status.error { color: #a4442f; }
 .form-status.error a { text-decoration: underline; }
+
+.build-tag { font-size: 11px; opacity: 0.45; letter-spacing: 0.04em; }
