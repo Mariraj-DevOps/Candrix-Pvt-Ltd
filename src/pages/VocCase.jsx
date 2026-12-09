@@ -169,7 +169,7 @@ export default function VocCase() {
       <Stage tone="dark">
         <div className="container video-split">
           <Reveal className="video-frame">
-            <video src="/media/install-reel.mp4" poster="/images/project/install-progress-1-800.webp" autoPlay muted loop playsInline preload="metadata" />
+            <video src="/media/install-reel-v2.mp4" poster="/images/project/install-reel-poster.webp" autoPlay muted loop playsInline preload="metadata" />
           </Reveal>
           <div>
             <Reveal as="span" className="eyebrow">Installation &amp; commissioning</Reveal>
