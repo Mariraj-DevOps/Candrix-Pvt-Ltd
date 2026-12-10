@@ -52,6 +52,11 @@ export function initBoardroom(section, { reduceMotion }) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // The room is static apart from the rising seat displays, so the 2048² soft shadow map is
+  // only redrawn on frames where they move (same shadows, far less GPU work per frame).
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  let shadowDisplay = -1;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#0d1311');
@@ -388,6 +393,10 @@ export function initBoardroom(section, { reduceMotion }) {
     state.net += (smooth(0.82, 0.95, p) - state.net) * 0.12;
 
     // Displays rise out of the table and tilt toward the seat
+    if (Math.abs(state.display - shadowDisplay) > 1e-6) {
+      shadowDisplay = state.display;
+      renderer.shadowMap.needsUpdate = true;
+    }
     for (const s of seats) {
       s.disp.position.y = -0.14 + state.display * 0.27;
       s.disp.rotation.x = -state.display * 0.35;

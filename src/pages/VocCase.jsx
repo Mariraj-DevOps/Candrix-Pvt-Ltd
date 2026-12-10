@@ -1,5 +1,5 @@
 import { CaseHero, NextProject, Boardroom3D } from '../components/CaseParts.jsx';
-import { Reveal, SplitLines, Stage, useLightbox } from '../components/ui.jsx';
+import { Reveal, SplitLines, Stage, useLightbox, InViewVideo } from '../components/ui.jsx';
 import Icon from '../components/Icons.jsx';
 
 const FACTS = [
@@ -169,7 +169,7 @@ export default function VocCase() {
       <Stage tone="dark">
         <div className="container video-split">
           <Reveal className="video-frame">
-            <video src="/media/install-reel-v2.mp4" poster="/images/project/install-reel-poster.webp" autoPlay muted loop playsInline preload="metadata" />
+            <InViewVideo src="/media/install-reel-v2.mp4" poster="/images/project/install-reel-poster.webp" preload="metadata" />
           </Reveal>
           <div>
             <Reveal as="span" className="eyebrow">Installation &amp; commissioning</Reveal>

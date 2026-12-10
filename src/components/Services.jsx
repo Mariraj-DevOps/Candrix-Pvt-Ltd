@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { PRACTICES } from '../data/content.js';
 import PracticeVisual from './PracticeVisuals.jsx';
 import Icon from './Icons.jsx';
-import { Reveal, SplitLines } from './ui.jsx';
+import { Reveal, SplitLines, useBlur, SHARP } from './ui.jsx';
 import { reduceMotion } from '../lib/smooth.jsx';
 
 /** Pre-fill the contact form with a service and glide down to it. */
@@ -34,7 +34,7 @@ function PracticeCard({ p, index, total }) {
   // Only recede once the next card is really covering this one (late in the scroll), so the
   // "Ask about this" panel stays sharp while it is in the middle of the screen.
   const scale = useTransform(scrollYProgress, [0.55, 1], [1, last ? 1 : 0.92]);
-  const blur = useTransform(scrollYProgress, [0.65, 1], ['blur(0px)', last ? 'blur(0px)' : 'blur(4px)']);
+  const blur = useBlur(scrollYProgress, [0.65, 1], [0, last ? 0 : 4]);
   const dim = useTransform(scrollYProgress, [0.6, 1], [0, last ? 0 : 0.35]);
   const s = p.services[active];
 
@@ -68,7 +68,7 @@ function PracticeCard({ p, index, total }) {
               <motion.div
                 key={s.name}
                 initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: SHARP }}
                 exit={{ opacity: 0, y: -10, filter: 'blur(6px)' }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               >

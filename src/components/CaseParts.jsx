@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ease } from './ui.jsx';
+import { ease, useBlur, SHARP } from './ui.jsx';
 import { initBoardroom } from '../three/boardroom-scene.js';
 import { reduceMotion } from '../lib/smooth.jsx';
 
@@ -9,7 +9,7 @@ export function CaseHero({ crumb, lines, lead, image, children }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const blur = useTransform(scrollYProgress, [0, 1], ['blur(0px)', 'blur(10px)']);
+  const blur = useBlur(scrollYProgress, [0, 1], [0, 10]);
   return (
     <section className={`cs-hero ${image ? 'has-image' : ''}`} ref={ref}>
       {image && (
@@ -30,7 +30,7 @@ export function CaseHero({ crumb, lines, lead, image, children }) {
             </span>
           ))}
         </h1>
-        <motion.p className="lead" initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 1, delay: 0.5, ease }}>
+        <motion.p className="lead" initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: SHARP }} transition={{ duration: 1, delay: 0.5, ease }}>
           {lead}
         </motion.p>
         {children}

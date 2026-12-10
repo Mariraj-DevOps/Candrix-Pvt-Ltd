@@ -4,6 +4,19 @@ import { reduceMotion } from '../lib/smooth.jsx';
 
 export const ease = [0.16, 1, 0.3, 1];
 
+/**
+ * Blur driven by a motion value. Once it settles at 0 the filter is dropped entirely
+ * ('none' instead of 'blur(0px)'): identical pixels, but the browser stops repainting
+ * the whole element through a filter on every scroll frame.
+ */
+export function useBlur(mv, range, px) {
+  const n = useTransform(mv, range, px);
+  return useTransform(n, (v) => (v < 0.05 ? 'none' : `blur(${v}px)`));
+}
+
+/** Animation targets that end sharp: drop the filter once the un-blur finishes. */
+export const SHARP = { filter: 'none' };
+
 export const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -21,7 +34,7 @@ export function Reveal({ as = 'div', delay = 0, y = 36, blur = 10, className, ch
     <M
       className={className}
       initial={{ opacity: 0, y, filter: `blur(${blur}px)` }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: SHARP }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       transition={{ duration: 1.1, ease, delay }}
       {...rest}
@@ -66,9 +79,9 @@ export function Stage({ id, className = '', children, tone = 'light', inset = 5 
   const { scrollYProgress: exit } = useScroll({ target: ref, offset: ['end 85%', 'end start'] });
   const e = useSpring(enter, { stiffness: 120, damping: 30, mass: 0.4 });
   const clip = useTransform(e, [0, 1], [`inset(0% ${inset}% 0% ${inset}% round 56px)`, 'inset(0% 0% 0% 0% round 0px)']);
-  const blur = useTransform(e, [0, 0.7], ['blur(14px)', 'blur(0px)']);
+  const blur = useBlur(e, [0, 0.7], [14, 0]);
   const scaleOut = useTransform(exit, [0, 1], [1, 0.94]);
-  const blurOut = useTransform(exit, [0, 1], ['blur(0px)', 'blur(8px)']);
+  const blurOut = useBlur(exit, [0, 1], [0, 8]);
   const opacityOut = useTransform(exit, [0, 1], [1, 0.55]);
 
   if (reduceMotion) {
@@ -95,7 +108,7 @@ export function DuoDoors({ eyebrow, title, sub }) {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const left = useTransform(p, [0.05, 0.6], ['0%', '-102%']);
   const right = useTransform(p, [0.05, 0.6], ['0%', '102%']);
-  const focus = useTransform(p, [0.1, 0.55], ['blur(18px)', 'blur(0px)']);
+  const focus = useBlur(p, [0.1, 0.55], [18, 0]);
   const scale = useTransform(p, [0.1, 0.7], [0.86, 1]);
   const seam = useTransform(p, [0, 0.12], [1, 0]);
   return (
@@ -184,4 +197,20 @@ export function useLightbox() {
     </div>
   );
   return [setSrc, box];
+}
+
+/** Autoplaying muted loop that only decodes while it is on screen (same look, far less work). */
+export function InViewVideo(props) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { rootMargin: '200px' });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return <video ref={ref} autoPlay muted loop playsInline {...props} />;
 }
