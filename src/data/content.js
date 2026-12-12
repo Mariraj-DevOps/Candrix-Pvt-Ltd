@@ -143,6 +143,7 @@ export const LEADERS = [
     name: 'Gnana Subashini R',
     photo: '/images/team/ceo-royal.webp',
     buddy: 'candy', // her 3D character, also on her portfolio
+    buddySeat: [0.79, 0.595], // where it sits on the photo (her shoulder), as fractions of the picture
     quote: 'A room should feel effortless to the people in it. All the engineering is there so that nobody has to think about it.',
     bio: 'A Computer Science graduate who leads Candrix’s strategy, client relationships and project delivery. She was on site through the installation and commissioning of the V.O.C. Port conference hall, from rack programming to the final live call tests. Her background is in full-stack development and data: React, Node.js and PostgreSQL, Python, and analytics with Power BI and Tableau.',
     email: 'subashinioffcl@gmail.com',
@@ -157,6 +158,7 @@ export const LEADERS = [
     name: 'Mariraj M',
     photo: '/images/team/director-royal.webp',
     buddy: 'mari', // his 3D character, also on his portfolio
+    buddySeat: [0.76, 0.6], // where it sits on the photo (his shoulder), as fractions of the picture
     quote: 'We build the network, the room and the software ourselves, so every part fits together.',
     bio: 'A Computer Science graduate who runs operations and engineering across AV, networking and software, and leads the product team behind the GPS attendance ERP and the BuildPilot construction platform. He works across full-stack development (React, Node.js, PostgreSQL) and cloud and DevOps (AWS, Docker, Kubernetes, Terraform).',
     email: 'marirajoffcl@gmail.com',

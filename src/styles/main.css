@@ -493,8 +493,11 @@ html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
 .buddy-stage canvas { display: block; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 0.6s ease; }
 .buddy-stage.is-ready canvas { opacity: 1; }
 /* in the leader cards: standing in the photo's bottom corner */
-.leader-buddy { position: absolute; right: 6px; bottom: 0; width: 132px; height: 150px; z-index: 2; filter: drop-shadow(0 10px 14px rgba(13, 19, 17, 0.35)); }
-@media (max-width: 760px) { .leader-buddy { width: 108px; height: 124px; } }
+/* on the leaders' photos: a zero-size point on the shoulder (placed from Leadership.jsx); the character
+   sits on it, its seat SEAT_LINE (--seat) of the way down its canvas */
+.leader-seat { position: absolute; left: 80%; top: 60%; width: 0; height: 0; z-index: 2; }
+.leader-buddy { position: absolute; --bw: 120px; --bh: 150px; width: var(--bw); height: var(--bh); left: calc(var(--bw) / -2); top: calc(var(--bh) * var(--seat, 0.75) * -1); filter: drop-shadow(0 8px 10px rgba(13, 19, 17, 0.4)); }
+@media (max-width: 760px) { .leader-buddy { --bw: 96px; --bh: 120px; } }
 /* in the footer: the two of them standing on the big word, holding hands */
 .footer-couple { position: absolute; left: 50%; bottom: 89.5%; width: 120px; height: 86px; transform: translateX(-50%); z-index: 1; }
 .footer-couple .buddy-stage { width: 100%; height: 100%; }

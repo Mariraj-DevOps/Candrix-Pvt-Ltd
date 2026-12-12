@@ -1,15 +1,45 @@
+import { useLayoutEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { LEADERS } from '../data/content.js';
 import { Reveal, SplitLines } from './ui.jsx';
-import BuddyStage from '../three/buddy/BuddyStage.jsx';
+import BuddyStage, { SEAT_LINE } from '../three/buddy/BuddyStage.jsx';
 
 // one cast list per character, made once so the stage is not rebuilt on every render
 const CASTS = { mari: [{ who: 'mari', yaw: -0.35 }], candy: [{ who: 'candy', yaw: -0.35 }] };
 
+// the photos are 960 × 1200, shown with object-fit: cover, anchored to the bottom
+const PHOTO_W = 960;
+const PHOTO_H = 1200;
+
+// keeps the character's seat on the shoulder in the photo, however the photo is cropped
+function useSeat(photoRef, seatRef, seat) {
+  useLayoutEffect(() => {
+    const box = photoRef.current;
+    const pin = seatRef.current;
+    if (!box || !pin || !seat) return undefined;
+    const place = () => {
+      const w = box.clientWidth;
+      const h = box.clientHeight;
+      const s = Math.max(w / PHOTO_W, h / PHOTO_H);
+      const left = (w - PHOTO_W * s) / 2 + seat[0] * PHOTO_W * s;
+      const top = h - PHOTO_H * s + seat[1] * PHOTO_H * s;
+      pin.style.left = `${left}px`;
+      pin.style.top = `${top}px`;
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [photoRef, seatRef, seat]);
+}
+
 function Leader({ l, i }) {
+  const photoRef = useRef(null);
+  const seatRef = useRef(null);
+  useSeat(photoRef, seatRef, l.buddySeat);
   return (
     <Reveal className="leader" delay={i * 0.12}>
-      <div className="leader-photo">
+      <div className="leader-photo" ref={photoRef}>
         <motion.img
           src={l.photo}
           alt={`${l.name}, ${l.role}`}
@@ -21,13 +51,16 @@ function Leader({ l, i }) {
         />
         <span className="crest">{l.crest}</span>
         {l.buddy && (
-          <BuddyStage
-            cast={CASTS[l.buddy]}
-            mode="leader"
-            hoverHost=".leader"
-            className="leader-buddy"
-            label={`${l.buddy === 'candy' ? 'Candy' : 'Mari'}, the 3D character of ${l.name}`}
-          />
+          // a point on the shoulder; the character sits on it, legs hanging over the front
+          <div className="leader-seat" ref={seatRef} style={{ '--seat': SEAT_LINE }}>
+            <BuddyStage
+              cast={CASTS[l.buddy]}
+              mode="perch"
+              hoverHost=".leader"
+              className="leader-buddy"
+              label={`${l.buddy === 'candy' ? 'Candy' : 'Mari'}, the 3D character of ${l.name}, sitting on the shoulder`}
+            />
+          </div>
         )}
       </div>
       <div className="leader-body">

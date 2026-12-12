@@ -3,11 +3,13 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { CHARACTERS, buildRig } from './rig.js';
-import { emotions, arm, body, MODEL_HEIGHT } from './poses.js';
+import { emotions, arm, body, perchPose, MODEL_HEIGHT } from './poses.js';
 
 // A small transparent canvas with one or both founders' characters in it.
 //   cast:  [{ who: 'mari' | 'candy', x, yaw }]  (x in model units, yaw in radians)
 //   mode:  'leader' – waves when it first comes into view and when the visitor points at the card
+//          'perch'  – the same, but sitting down with its legs swinging (on a shoulder in a photo);
+//                     the seat is SEAT_LINE of the way down the canvas, so the page can line it up
 //          'couple' – the two of them holding hands, glancing at each other now and then
 // Nothing is loaded until the stage is close to the screen, and it only draws while it is visible.
 
@@ -27,6 +29,22 @@ function mix(a, b, k) {
 }
 
 // holding hands: the arm on the partner's side reaches across, the head leans in a little
+// how far down the canvas the seat is, in perch mode (the legs hang below it)
+const PERCH_BOTTOM = -0.36;
+const PERCH_TOP = 1.06;
+export const SEAT_LINE = PERCH_TOP / (PERCH_TOP - PERCH_BOTTOM);
+
+// sitting, with the waving arm taken from the standing wave
+const ARM_R = /^(shoulder|upperArm|foreArm|hand)R\./;
+function perchWithArms(name, t, e) {
+  const p = perchPose(t);
+  if (name !== 'wave') return p;
+  const w = emotions.wave(e, {});
+  for (const k of Object.keys(p)) if (ARM_R.test(k)) delete p[k];
+  for (const k of Object.keys(w)) if (ARM_R.test(k)) p[k] = w[k];
+  return p;
+}
+
 function couplePose(side, e) {
   const o = {};
   const hold = side === 'left' ? 'L' : 'R'; // the character's own left is towards +x
@@ -73,11 +91,13 @@ export default function BuddyStage({ cast, mode = 'leader', className = '', hove
       const w = wrap.clientWidth || 1;
       const h = wrap.clientHeight || 1;
       renderer?.setSize(w, h, false);
-      const viewW = viewH * (w / h);
+      const perch = mode === 'perch';
+      const span = perch ? PERCH_TOP - PERCH_BOTTOM : viewH;
+      const viewW = span * (w / h);
       camera.left = -viewW / 2;
       camera.right = viewW / 2;
-      camera.top = viewH - 0.02;
-      camera.bottom = -0.02;
+      camera.top = perch ? PERCH_TOP : viewH - 0.02;
+      camera.bottom = perch ? PERCH_BOTTOM : -0.02;
       camera.position.set(0, 0, 10);
       camera.updateProjectionMatrix();
     }
@@ -101,6 +121,7 @@ export default function BuddyStage({ cast, mode = 'leader', className = '', hove
         const e = t - a.since;
         let p;
         if (mode === 'couple') p = couplePose(a.x < 0 ? 'left' : 'right', t + i * 0.3);
+        else if (mode === 'perch') p = perchWithArms(a.name, still ? 0 : t, e);
         else p = emotions[a.name](e, {});
         const k = smooth(e / 0.45);
         p = k < 1 ? mix(a.from, p, k) : p;
@@ -143,7 +164,7 @@ export default function BuddyStage({ cast, mode = 'leader', className = '', hove
         });
         size();
         wrap.classList.add('is-ready');
-        if (mode === 'leader' && !still) wave();
+        if (mode !== 'couple' && !still) wave();
         frame();
         kick();
       } catch {
