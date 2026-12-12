@@ -105,7 +105,14 @@ export default function HeroHolo({ className = '' }) {
   useEffect(() => {
     const el = mount.current;
     const canvasHost = el.querySelector('.holo-canvas');
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    } catch {
+      // no WebGL on this device right now: leave the hero without the hologram instead of breaking the page
+      el.classList.add('holo-off');
+      return undefined;
+    }
     const dpr = Math.min(window.devicePixelRatio, 2);
     renderer.setPixelRatio(dpr);
     renderer.outputColorSpace = THREE.SRGBColorSpace;

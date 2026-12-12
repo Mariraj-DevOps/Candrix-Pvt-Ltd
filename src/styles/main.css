@@ -707,3 +707,7 @@ html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
 .form-status.error a { text-decoration: underline; }
 
 .build-tag { font-size: 11px; opacity: 0.45; letter-spacing: 0.04em; }
+
+/* when a device refuses WebGL, the 3D pieces step aside */
+.holo-off .holo-canvas { display: none; }
+.room3d-off { display: none; }

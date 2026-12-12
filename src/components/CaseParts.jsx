@@ -59,7 +59,15 @@ export const STEPS = [
 /** Scroll-driven 3D walkthrough of the hall. */
 export function Boardroom3D() {
   const ref = useRef(null);
-  useEffect(() => initBoardroom(ref.current, { reduceMotion }), []);
+  useEffect(() => {
+    try {
+      return initBoardroom(ref.current, { reduceMotion });
+    } catch {
+      // no WebGL on this device right now: the walkthrough is left out, the rest of the page still works
+      ref.current?.classList.add('room3d-off');
+      return undefined;
+    }
+  }, []);
   return (
     <section className="room3d" ref={ref} aria-label="Interactive 3D model of the conference hall">
       <div className="room3d-stage">
