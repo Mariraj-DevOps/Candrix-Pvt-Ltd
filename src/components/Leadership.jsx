@@ -1,6 +1,10 @@
 import { motion } from 'motion/react';
 import { LEADERS } from '../data/content.js';
 import { Reveal, SplitLines } from './ui.jsx';
+import BuddyStage from '../three/buddy/BuddyStage.jsx';
+
+// one cast list per character, made once so the stage is not rebuilt on every render
+const CASTS = { mari: [{ who: 'mari', yaw: -0.35 }], candy: [{ who: 'candy', yaw: -0.35 }] };
 
 function Leader({ l, i }) {
   return (
@@ -16,6 +20,15 @@ function Leader({ l, i }) {
           transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
         />
         <span className="crest">{l.crest}</span>
+        {l.buddy && (
+          <BuddyStage
+            cast={CASTS[l.buddy]}
+            mode="leader"
+            hoverHost=".leader"
+            className="leader-buddy"
+            label={`${l.buddy === 'candy' ? 'Candy' : 'Mari'}, the 3D character of ${l.name}`}
+          />
+        )}
       </div>
       <div className="leader-body">
         <span className="leader-role">{l.role}</span>

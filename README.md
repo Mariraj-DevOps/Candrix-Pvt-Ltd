@@ -22,6 +22,7 @@ A React 19 single-page app built with Vite:
 - **Holographic hero**: a smart tower that builds floor by floor on a projector platform, scanned for progress, with Candrix's services orbiting it as live callouts, drawn in the logo's gold and a mint taken from its green (`src/three/HeroHolo.jsx`).
 - **Navigation**: always visible, highlights the section you are in, and jumps correctly between pages and sections.
 - **Motion**: `motion` for reveals, blur-to-sharp section openings, the "duo doors" transition and the stacked service cards; Lenis for smooth scrolling.
+- **The founders' characters**: Candy and Mari, the 3D characters from Subashini's and Mariraj's portfolios, wave from the corner of each leader's photo, and stand hand in hand on the big CANDRIX in the footer (`src/three/buddy/`, models in `public/models/`). They load only when close to the screen and draw only while visible.
 - **3D hall walkthrough**: a scroll-driven model of the V.O.C. Port conference hall (`src/three/boardroom-scene.js`).
 - **Brand colours throughout**: forest-green, champagne and ivory sections with gold accents, and the logo always shown in its true colours on a light surface.
 

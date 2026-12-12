@@ -1,4 +1,11 @@
 import { Link } from 'react-router-dom';
+import BuddyStage from '../three/buddy/BuddyStage.jsx';
+
+// the two founders, side by side and holding hands, standing on the big CANDRIX
+const COUPLE = [
+  { who: 'mari', x: -0.27, yaw: 0.18 },
+  { who: 'candy', x: 0.27, yaw: -0.18 },
+];
 
 export default function Footer() {
   return (
@@ -42,9 +49,13 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="footer-giant" aria-hidden="true">
+        <div className="footer-giant">
+          <div className="footer-couple">
+            <span className="footer-heart" aria-hidden="true">♥</span>
+            <BuddyStage cast={COUPLE} mode="couple" label="Mari and Candy, the founders' 3D characters, holding hands" />
+          </div>
           {/* SVG text stretched to the exact width, so the whole word always fits (no clipped X) */}
-          <svg viewBox="0 0 1000 170">
+          <svg viewBox="0 0 1000 170" aria-hidden="true">
             <defs>
               <linearGradient id="fgGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#cba97c" stopOpacity="0.6" />
