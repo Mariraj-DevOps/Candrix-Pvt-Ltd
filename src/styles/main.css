@@ -122,8 +122,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 500; lette
 }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand img { width: 46px; height: auto; }
-.brand-word { font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: 0.16em; color: var(--ink); }
-.brand-word b { font-weight: 600; background: linear-gradient(135deg, #9f7d52 0%, #b8925f 45%, #cba97c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand img.brand-word { width: auto; height: 15px; display: block; }
 .nav-links { display: flex; gap: 6px; list-style: none; margin: 0 0 0 auto; padding: 0; }
 .nav-links a { display: block; padding: 8px 14px; border-radius: 999px; font-size: 15px; color: var(--ink); transition: background 0.3s; }
 .nav-links a:hover { background: rgba(48, 60, 55, 0.07); }
@@ -159,8 +158,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 500; lette
 .logo-intro-flat { position: absolute; left: 0; top: 0; width: 0; max-width: none; opacity: 0; pointer-events: none; }
 .logo-intro-word { position: absolute; left: 0; right: 0; bottom: 7vh; text-align: center; opacity: 0; transform: translateY(20px); filter: blur(8px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), filter 0.7s; pointer-events: none; }
 .logo-intro-word.on { opacity: 1; transform: none; filter: none; }
-.logo-intro-word b { display: block; font-family: var(--font-display); font-size: clamp(28px, 4vw, 42px); letter-spacing: 0.32em; font-weight: 600; color: var(--ink); }
-.logo-intro-word b span { color: var(--gold); }
+.logo-intro-wordmark { display: block; height: clamp(22px, 3vw, 32px); width: auto; margin: 0 auto 14px; }
 .logo-intro-word small { font-size: 12px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold-800); }
 html.intro-running:not(.intro-done) #nav-mark { opacity: 0; }
 html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
@@ -490,6 +488,18 @@ html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
 
 /* The founders' 3D characters (shared with their portfolios) */
 .buddy-stage { pointer-events: none; }
+/* they can be picked up and carried round the page (BuddyStage.jsx) */
+.buddy-stage.can-drag { pointer-events: auto; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.buddy-stage.is-carried { position: fixed !important; z-index: 300; margin: 0; cursor: grabbing; transform-origin: 50% 24%; }
+.buddy-say { position: absolute; left: 50%; top: 2px; transform: translate(-50%, -100%) scale(0.85); padding: 5px 10px; border-radius: 999px; background: #fffdf8; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(13, 19, 17, 0.14); font-size: 12px; line-height: 1.2; white-space: nowrap; opacity: 0; transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+.buddy-say.on { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+.buddy-stars { position: absolute; left: 50%; top: 12%; width: 0; height: 0; display: none; transform: scaleY(0.45); pointer-events: none; }
+.buddy-stars.on { display: block; }
+.is-sitting .buddy-stars { top: 32%; }
+.buddy-stars i { position: absolute; left: -8px; top: -9px; font-style: normal; font-size: 17px; line-height: 1; color: #c49a4a; text-shadow: 0 1px 2px rgba(13, 19, 17, 0.35); animation: buddyOrbit 1.1s linear infinite; }
+.buddy-stars i:nth-child(2) { animation-delay: -0.367s; }
+.buddy-stars i:nth-child(3) { animation-delay: -0.733s; }
+@keyframes buddyOrbit { from { transform: rotate(0deg) translateX(22px) rotate(0deg); } to { transform: rotate(360deg) translateX(22px) rotate(-360deg); } }
 .buddy-stage canvas { display: block; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 0.6s ease; }
 .buddy-stage.is-ready canvas { opacity: 1; }
 /* in the leader cards: standing in the photo's bottom corner */
@@ -499,7 +509,7 @@ html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
 .leader-buddy { position: absolute; --bw: 120px; --bh: 150px; width: var(--bw); height: var(--bh); left: calc(var(--bw) / -2); top: calc(var(--bh) * var(--seat, 0.75) * -1); filter: drop-shadow(0 8px 10px rgba(13, 19, 17, 0.4)); }
 @media (max-width: 760px) { .leader-buddy { --bw: 96px; --bh: 120px; } }
 /* in the footer: the two of them standing on the big word, holding hands */
-.footer-couple { position: absolute; left: 50%; bottom: 89.5%; width: 120px; height: 86px; transform: translateX(-50%); z-index: 1; }
+.footer-couple { position: absolute; left: 50%; bottom: 99%; width: 120px; height: 86px; transform: translateX(-50%); z-index: 1; }
 .footer-couple .buddy-stage { width: 100%; height: 100%; }
 .footer-heart { position: absolute; left: 50%; top: -6px; color: var(--gold-700); font-size: 15px; line-height: 1; opacity: 0; transform: translate(-50%, 6px) scale(0.6); animation: footerHeart 7s ease-in-out infinite; }
 @keyframes footerHeart {
@@ -508,10 +518,9 @@ html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
   78% { opacity: 1; transform: translate(-50%, -8px) scale(1); }
   88%, 100% { opacity: 0; transform: translate(-50%, -16px) scale(0.9); }
 }
-@media (max-width: 760px) { .footer-couple { width: 84px; height: 60px; bottom: 85%; } .footer-heart { font-size: 12px; } }
+@media (max-width: 760px) { .footer-couple { width: 84px; height: 60px; bottom: 99%; } .footer-heart { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .footer-heart { animation: none; opacity: 1; transform: translate(-50%, 0); } }
-.footer-giant svg { width: 100%; height: auto; overflow: visible; }
-.footer-giant text { font-family: var(--font-display); font-weight: 600; }
+.footer-word { display: block; width: 100%; height: auto; opacity: 0.6; -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.1)); mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.1)); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
 
 /* ───────────── Case studies ───────────── */

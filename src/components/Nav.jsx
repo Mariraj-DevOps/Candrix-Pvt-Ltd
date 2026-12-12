@@ -60,9 +60,8 @@ export default function Nav() {
         <div className="container-wide nav-inner">
           <Link className="brand" to="/" aria-label="Candrix home" onClick={(e) => { setOpen(false); if (pathname === '/') { e.preventDefault(); scrollToId(lenis, null); } }}>
             <img id="nav-mark" src="/brand/candrix-icon.svg" alt="" width="46" height="34" />
-            <span className="brand-word">
-              CANDRI<b>X</b>
-            </span>
+            {/* the word exactly as drawn in the logo (open A with its dot, gold X), not typed in a font */}
+            <img className="brand-word" src="/brand/candrix-wordmark.svg" alt="Candrix" width="122" height="15" />
           </Link>
           <ul className="nav-links">
             {LINKS.map(([id, label]) => (

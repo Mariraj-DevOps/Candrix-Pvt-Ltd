@@ -54,18 +54,8 @@ export default function Footer() {
             <span className="footer-heart" aria-hidden="true">♥</span>
             <BuddyStage cast={COUPLE} mode="couple" label="Mari and Candy, the founders' 3D characters, holding hands" />
           </div>
-          {/* SVG text stretched to the exact width, so the whole word always fits (no clipped X) */}
-          <svg viewBox="0 0 1000 170" aria-hidden="true">
-            <defs>
-              <linearGradient id="fgGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#cba97c" stopOpacity="0.6" />
-                <stop offset="1" stopColor="#cba97c" stopOpacity="0.05" />
-              </linearGradient>
-            </defs>
-            <text x="500" y="150" textAnchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" fontSize="190" fill="url(#fgGrad)">
-              CANDRIX
-            </text>
-          </svg>
+          {/* the word exactly as drawn in the logo, full width, fading out towards the bottom */}
+          <img className="footer-word" src="/brand/candrix-wordmark-gold.svg" alt="" aria-hidden="true" />
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Candrix. All rights reserved.</span>

@@ -250,7 +250,7 @@ export default function LogoIntro() {
         <img className="logo-intro-flat" ref={flat} src="/brand/candrix-icon.svg" alt="" />
       </div>
       <div className="logo-intro-word" ref={word}>
-        <b>CANDRI<span>X</span></b>
+        <img className="logo-intro-wordmark" src="/brand/candrix-wordmark.svg" alt="" />
         <small>Engineering Smarter Spaces</small>
       </div>
     </div>
