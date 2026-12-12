@@ -489,8 +489,14 @@ html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
 /* The founders' 3D characters (shared with their portfolios) */
 .buddy-stage { pointer-events: none; }
 /* they can be picked up and carried round the page (BuddyStage.jsx) */
-.buddy-stage.can-drag { pointer-events: auto; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
-.buddy-stage.is-carried { position: fixed !important; z-index: 300; margin: 0; cursor: grabbing; transform-origin: 50% 24%; }
+/* only the body can be grabbed, not the empty corners of the canvas */
+.buddy-hit { display: none; position: absolute; left: 30%; width: 40%; top: 4%; height: 86%; border-radius: 40% 40% 30% 30%; pointer-events: auto; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.can-drag > .buddy-hit { display: block; }
+.footer-couple .buddy-hit, .buddy-stage.is-couple .buddy-hit { left: 8%; width: 84%; top: 6%; height: 94%; }
+/* away from its card (walking about, or carried) the stage sits on the page itself */
+.buddy-stage.is-out { position: absolute !important; z-index: 40; margin: 0; transform-origin: 50% 22%; }
+.buddy-stage.is-carried { z-index: 300; }
+.is-carried > .buddy-hit { cursor: grabbing; }
 .buddy-say { position: absolute; left: 50%; top: 2px; transform: translate(-50%, -100%) scale(0.85); padding: 5px 10px; border-radius: 999px; background: #fffdf8; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(13, 19, 17, 0.14); font-size: 12px; line-height: 1.2; white-space: nowrap; opacity: 0; transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
 .buddy-say.on { opacity: 1; transform: translate(-50%, -100%) scale(1); }
 .buddy-stars { position: absolute; left: 50%; top: 12%; width: 0; height: 0; display: none; transform: scaleY(0.45); pointer-events: none; }
@@ -506,20 +512,12 @@ html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
 /* on the leaders' photos: a zero-size point on the shoulder (placed from Leadership.jsx); the character
    sits on it, its seat SEAT_LINE (--seat) of the way down its canvas */
 .leader-seat { position: absolute; left: 80%; top: 60%; width: 0; height: 0; z-index: 2; }
-.leader-buddy { position: absolute; --bw: 120px; --bh: 150px; width: var(--bw); height: var(--bh); left: calc(var(--bw) / -2); top: calc(var(--bh) * var(--seat, 0.75) * -1); filter: drop-shadow(0 8px 10px rgba(13, 19, 17, 0.4)); }
-@media (max-width: 760px) { .leader-buddy { --bw: 96px; --bh: 120px; } }
+.leader-buddy { position: absolute; --bw: 120px; --bh: 178px; width: var(--bw); height: var(--bh); left: calc(var(--bw) / -2); top: calc(var(--bh) * var(--seat, 0.75) * -1); filter: drop-shadow(0 8px 10px rgba(13, 19, 17, 0.4)); }
+@media (max-width: 760px) { .leader-buddy { --bw: 96px; --bh: 142px; } }
 /* in the footer: the two of them standing on the big word, holding hands */
 .footer-couple { position: absolute; left: 50%; bottom: 99%; width: 120px; height: 86px; transform: translateX(-50%); z-index: 1; }
 .footer-couple .buddy-stage { width: 100%; height: 100%; }
-.footer-heart { position: absolute; left: 50%; top: -6px; color: var(--gold-700); font-size: 15px; line-height: 1; opacity: 0; transform: translate(-50%, 6px) scale(0.6); animation: footerHeart 7s ease-in-out infinite; }
-@keyframes footerHeart {
-  0%, 52% { opacity: 0; transform: translate(-50%, 6px) scale(0.6); }
-  60% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-  78% { opacity: 1; transform: translate(-50%, -8px) scale(1); }
-  88%, 100% { opacity: 0; transform: translate(-50%, -16px) scale(0.9); }
-}
-@media (max-width: 760px) { .footer-couple { width: 84px; height: 60px; bottom: 99%; } .footer-heart { font-size: 12px; } }
-@media (prefers-reduced-motion: reduce) { .footer-heart { animation: none; opacity: 1; transform: translate(-50%, 0); } }
+@media (max-width: 760px) { .footer-couple { width: 84px; height: 60px; bottom: 99%; } }
 .footer-word { display: block; width: 100%; height: auto; opacity: 0.6; -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.1)); mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.1)); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
 

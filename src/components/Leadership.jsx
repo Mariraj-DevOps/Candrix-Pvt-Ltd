@@ -56,6 +56,7 @@ function Leader({ l, i }) {
             <BuddyStage
               cast={CASTS[l.buddy]}
               mode="perch"
+              roam
               hoverHost=".leader"
               className="leader-buddy"
               label={`${l.buddy === 'candy' ? 'Candy' : 'Mari'}, the 3D character of ${l.name}, sitting on the shoulder`}

@@ -51,7 +51,6 @@ export default function Footer() {
         </div>
         <div className="footer-giant">
           <div className="footer-couple">
-            <span className="footer-heart" aria-hidden="true">♥</span>
             <BuddyStage cast={COUPLE} mode="couple" label="Mari and Candy, the founders' 3D characters, holding hands" />
           </div>
           {/* the word exactly as drawn in the logo, full width, fading out towards the bottom */}
