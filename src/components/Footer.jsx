@@ -41,8 +41,7 @@ export default function Footer() {
           <div>
             <h5>Contact</h5>
             <ul>
-              <li><a href="mailto:subashinioffcl@gmail.com">subashinioffcl@gmail.com</a></li>
-              <li><a href="mailto:marirajoffcl@gmail.com">marirajoffcl@gmail.com</a></li>
+              <li><a href="mailto:build@candrix.org">build@candrix.org</a></li>
               <li><a href="tel:+918056576125">+91 80565 76125</a></li>
               <li><a href="tel:+916381073542">+91 63810 73542</a></li>
               <li><a href="/company-profile.html">Company profile</a></li>

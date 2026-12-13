@@ -1,3 +1,4 @@
+import { usePageMeta } from '../lib/seo.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -202,6 +203,7 @@ function Approach() {
 }
 
 export default function Home() {
+  usePageMeta();
   return (
     <>
       <Hero />

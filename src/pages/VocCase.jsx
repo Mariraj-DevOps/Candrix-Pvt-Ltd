@@ -1,3 +1,4 @@
+import { usePageMeta } from '../lib/seo.js';
 import { CaseHero, NextProject, Boardroom3D } from '../components/CaseParts.jsx';
 import { Reveal, SplitLines, Stage, useLightbox, InViewVideo } from '../components/ui.jsx';
 import Icon from '../components/Icons.jsx';
@@ -86,6 +87,11 @@ const RESULTS = [
 ];
 
 export default function VocCase() {
+  usePageMeta({
+    path: '/work/voc-port-conference-hall',
+    title: 'V.O.C. Port Conference Hall, Thoothukudi | Smart AV Boardroom by Candrix',
+    description: 'How Candrix designed, installed and commissioned a hybrid-ready 22-seat conference hall for V.O. Chidambaranar Port Authority, Thoothukudi: motorised microphones and displays at every seat, AV-over-IP and conferencing.',
+  });
   const [zoom, lightbox] = useLightbox();
   return (
     <>

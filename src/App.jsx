@@ -10,18 +10,10 @@ const VocCase = lazy(() => import('./pages/VocCase.jsx'));
 const ErpCase = lazy(() => import('./pages/ErpCase.jsx'));
 const BuildPilotCase = lazy(() => import('./pages/BuildPilotCase.jsx'));
 
-const TITLES = {
-  '/': 'Candrix — Engineering Smarter Spaces',
-  '/work/voc-port-conference-hall': 'Case Study: V.O.C. Port Conference Hall | Candrix',
-  '/work/geo-attendance-erp': 'GPS Attendance & Workforce ERP | Candrix',
-  '/work/buildpilot-ai-stock': 'BuildPilot: AI Stock & Work Progress | Candrix',
-};
-
 function RouteEffects() {
   const { pathname, hash } = useLocation();
   const lenis = useLenis();
   useEffect(() => {
-    document.title = TITLES[pathname] || TITLES['/'];
     if (hash) {
       // Wait for the page (lazy chunk + images) to lay out, then glide; re-aim once in case layout shifted.
       const id = hash.slice(1);

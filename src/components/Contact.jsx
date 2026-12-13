@@ -38,7 +38,7 @@ export default function Contact() {
       f.get('message'),
     ].join('\n');
     const subject = `Enquiry: ${service} (${f.get('name')})`;
-    const mailto = `mailto:subashinioffcl@gmail.com,marirajoffcl@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:build@candrix.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     setStatus('sending');
     try {
@@ -67,8 +67,7 @@ export default function Contact() {
         <Reveal className="contact-lines">
           <div>
             <span>Email</span>
-            <a href="mailto:subashinioffcl@gmail.com">subashinioffcl@gmail.com</a>
-            <a href="mailto:marirajoffcl@gmail.com">marirajoffcl@gmail.com</a>
+            <a href="mailto:build@candrix.org">build@candrix.org</a>
           </div>
           <div>
             <span>Phone / WhatsApp</span>

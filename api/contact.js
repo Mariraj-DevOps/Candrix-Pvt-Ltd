@@ -18,7 +18,7 @@ const SMTP = {
 };
 
 // Who receives the enquiries.
-const TO = (process.env.CONTACT_TO || 'subashinioffcl@gmail.com,marirajoffcl@gmail.com')
+const TO = (process.env.CONTACT_TO || 'build@candrix.org')
   .split(',').map((s) => s.trim()).filter(Boolean);
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
