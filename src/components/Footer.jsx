@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
         <div className="footer-giant">
           <div className="footer-couple">
-            <BuddyStage cast={COUPLE} mode="couple" label="Mari and Candy, the founders' 3D characters, holding hands" />
+            <BuddyStage cast={COUPLE} mode="couple" label="Mari and Suba, the founders' 3D characters, holding hands" />
           </div>
           {/* the word exactly as drawn in the logo, full width, fading out towards the bottom */}
           <img className="footer-word" src="/brand/candrix-wordmark-gold.svg" alt="" aria-hidden="true" />

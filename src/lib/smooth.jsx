@@ -14,7 +14,18 @@ export function SmoothScroll({ children }) {
 
   useEffect(() => {
     if (reduceMotion) return;
-    const l = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    const l = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      // phones glide too: a short swipe carries the page three times as far and eases to a stop
+      syncTouch: true,
+      syncTouchLerp: 0.075,
+      touchMultiplier: 3,
+      touchInertiaExponent: 1.7,
+      // picking up one of the 3D characters must not scroll the page
+      prevent: (node) => !!node.classList?.contains('buddy-stage'),
+    });
     // keep the page still while the logo intro plays; the intro starts Lenis when it finishes
     if (document.documentElement.classList.contains('intro-running') && !window.__introDone) l.stop();
     setLenis(l);

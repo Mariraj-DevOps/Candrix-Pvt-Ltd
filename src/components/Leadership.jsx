@@ -59,7 +59,7 @@ function Leader({ l, i }) {
               roam
               hoverHost=".leader"
               className="leader-buddy"
-              label={`${l.buddy === 'candy' ? 'Candy' : 'Mari'}, the 3D character of ${l.name}, sitting on the shoulder`}
+              label={`${l.buddy === 'candy' ? 'Suba' : 'Mari'}, the 3D character of ${l.name}, sitting on the shoulder`}
             />
           </div>
         )}
