@@ -3,10 +3,11 @@ import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 import { execSync } from 'node:child_process';
 
-// Short commit id of this build (Render provides RENDER_GIT_COMMIT), shown faintly in the
+// Short commit id of this build (Vercel/Render provide the commit id), shown faintly in the
 // footer so anyone can tell which version a phone or browser is actually showing.
 const commit = (() => {
-  if (process.env.RENDER_GIT_COMMIT) return process.env.RENDER_GIT_COMMIT.slice(0, 7);
+  const sha = process.env.VERCEL_GIT_COMMIT_SHA || process.env.RENDER_GIT_COMMIT;
+  if (sha) return sha.slice(0, 7);
   try { return execSync('git rev-parse --short HEAD').toString().trim(); } catch { return 'dev'; }
 })();
 
