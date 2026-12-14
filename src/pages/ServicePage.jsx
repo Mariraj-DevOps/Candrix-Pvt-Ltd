@@ -23,7 +23,7 @@ export default function ServicePage({ s }) {
 
   return (
     <>
-      <CaseHero crumb={s.nav} lines={s.lines} lead={s.lead} image={s.image} shade={s.shade} parent={['Services', '/#services']}>
+      <CaseHero crumb={s.nav} lines={s.lines} lead={s.lead} image={s.image} imageAlt={`${s.nav} by Candrix, Thoothukudi`} shade={s.shade} parent={['Services', '/#services']}>
         <motion.div className="hero-ctas" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}>
           <button className="btn btn-gold" onClick={ask}>Ask about this <Arrow /></button>
           <a className="btn btn-glass" href="#services-list" onClick={(e) => { e.preventDefault(); scrollToId(lenis, 'services-list'); }}>See the services</a>

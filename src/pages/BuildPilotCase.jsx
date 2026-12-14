@@ -1,8 +1,7 @@
+import { B, BP_PHONES, BP_SHOTS } from '../data/images.js';
 import { usePageMeta } from '../lib/seo.js';
 import { CASE_META } from '../data/pages.js';
 import ProductCase from './ProductCase.jsx';
-
-const B = '/images/screens/buildpilot/';
 
 const BP = {
   name: 'BuildPilot',
@@ -27,18 +26,8 @@ const BP = {
     ['cloud', 'Works offline', 'Daily site reports with photos are saved on the phone and sent when the connection comes back.'],
   ],
   screensTitle: ['Clear enough for site,', 'detailed enough for the office.'],
-  phones: [
-    [`${B}mobile-home-800.webp`, 'BuildPilot home on mobile'],
-    [`${B}mobile-ai-assistant-800.webp`, 'AI assistant on mobile'],
-    [`${B}mobile-buying-what-to-buy-800.webp`, 'What to buy on mobile'],
-  ],
-  shots: [
-    [`${B}desktop-projects-800.webp`, 'Projects overview', 'Every project with status, progress, budget and finish date.'],
-    [`${B}desktop-project-work-plan-800.webp`, 'Project work plan timeline', 'The work plan: a schedule timeline for each project.'],
-    [`${B}desktop-materials-stock-800.webp`, 'Materials stock table', 'Stock now: in store, set aside, free, on the way and value.'],
-    [`${B}desktop-buying-what-to-buy-800.webp`, 'What to buy list', 'What to buy: have, coming and need, with an order-by date.'],
-    [`${B}desktop-ai-assistant-800.webp`, 'AI assistant answering what to buy', 'The AI assistant answers with cards and action buttons, and every number comes from the database.', true],
-  ],
+  phones: BP_PHONES,
+  shots: BP_SHOTS,
   techEyebrow: 'Roadmap',
   techTitle: ['Next: watch the building', 'rise in 3D.'],
   tech: 'We are connecting BuildPilot’s work plan to a 3D model of the building. Each floor and element will change colour as tasks are completed, so owners can see progress, delays and material use on the model itself: the first step towards a full digital twin.',

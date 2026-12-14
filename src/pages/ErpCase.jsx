@@ -1,8 +1,7 @@
+import { E, ERP_PHONES, ERP_SHOTS } from '../data/images.js';
 import { usePageMeta } from '../lib/seo.js';
 import { CASE_META } from '../data/pages.js';
 import ProductCase from './ProductCase.jsx';
-
-const E = '/images/screens/erp/';
 
 const ERP = {
   name: 'GPS Attendance ERP',
@@ -27,18 +26,8 @@ const ERP = {
     ['shield', 'Roles & branches', 'Master admin, branch admins with limited permissions, supervisors and workers. Workers sign in with a mobile OTP.'],
   ],
   screensTitle: ['On the desk and', 'in the pocket.'],
-  phones: [
-    [`${E}mobile-worker-geofence-checkin-800.webp`, 'Worker portal inside the worksite geofence with a Check In With GPS button'],
-    [`${E}mobile-gps-attendance-800.webp`, 'GPS attendance queue on mobile with spot check button'],
-    [`${E}mobile-dashboard-800.webp`, 'Admin analytics on mobile'],
-  ],
-  shots: [
-    [`${E}desktop-gps-attendance-800.webp`, 'GPS attendance queue', 'GPS attendance queue: distance from site, accuracy, check-in times and one-tap approval.'],
-    [`${E}desktop-executive-analytics-800.webp`, 'Executive analytics with turnout chart', 'Turnout this week against last, and a day-by-day breakdown.'],
-    [`${E}desktop-daily-attendance-800.webp`, 'Daily attendance', 'Daily attendance with GPS check-ins and team muster rolls.'],
-    [`${E}desktop-weekly-payment-report-800.webp`, 'Weekly payment report', 'Weekly payment report with deductions, advances and exports.'],
-    [`${E}desktop-monthly-reports-800.webp`, 'Monthly reports', 'Monthly reports: cost KPIs, team and contractor totals, and labour-category usage.', true],
-  ],
+  phones: ERP_PHONES,
+  shots: ERP_SHOTS,
   techEyebrow: 'Technology',
   techTitle: ['Fast, light and works', 'on any phone.'],
   tech: 'A React web app that installs on phones through an Expo wrapper, backed by an Express API with a local database and optional cloud backup.',

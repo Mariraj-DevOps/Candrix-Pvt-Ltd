@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { PRACTICES, WORK, LEADERS } from '../src/data/content.js';
 import { SERVICE_PAGES, GENERAL_FAQ } from '../src/data/services.js';
 import { SITE_URL, HOME_META, CASE_META } from '../src/data/pages.js';
+import { GALLERY, E, B, ERP_PHONES, ERP_SHOTS, BP_PHONES, BP_SHOTS } from '../src/data/images.js';
+import { existsSync } from 'node:fs';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
@@ -24,6 +26,30 @@ const crumbs = (list) => ({
   '@type': 'BreadcrumbList',
   itemListElement: list.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + path })),
 });
+
+// Images listed in the sitemap for each page, so Google Images finds them.
+// The full-size file is used when there is one (x.webp rather than x-800.webp).
+const pub = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
+const full = (src) => {
+  const big = src.replace(/-(800|600)\.webp$/, '.webp');
+  return existsSync(join(pub, big)) ? big : src;
+};
+const IMAGES = {
+  '/': [
+    '/brand/candrix-logo-square.png', '/brand/candrix-share.png',
+    ...WORK.flatMap((w) => [w.image, w.desktop, w.phone]).filter(Boolean),
+    ...LEADERS.map((l) => l.photo),
+    '/images/project/hall-seats-displays.webp',
+  ],
+  '/work/voc-port-conference-hall': [
+    '/images/project/hall-front.webp', ...GALLERY.map(([f]) => `/images/project/${f}.webp`),
+    '/images/project/layout-plan.webp', '/images/project/sld-diagram.webp', '/images/project/install-reel-poster.webp',
+  ],
+  '/work/geo-attendance-erp': [`${E}desktop-dashboard.webp`, ...ERP_PHONES.map(([x]) => x), ...ERP_SHOTS.map(([x]) => x)],
+  '/work/buildpilot-ai-stock': [`${B}desktop-home-dashboard.webp`, ...BP_PHONES.map(([x]) => x), ...BP_SHOTS.map(([x]) => x)],
+};
+for (const sp of SERVICE_PAGES) IMAGES[sp.path] = [sp.image];
+const imagesFor = (path) => [...new Set((IMAGES[path] || []).map(full))];
 
 const pages = [];
 
@@ -114,8 +140,11 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [...pages.map((p) => p.path), '/company-profile.html'];
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${today}</lastmod><priority>${u === '/' ? '1.0' : u.startsWith('/services/') ? '0.9' : '0.7'}</priority></url>`)
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls
+    .map((u) => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${today}</lastmod><priority>${u === '/' ? '1.0' : u.startsWith('/services/') ? '0.9' : '0.7'}</priority>${imagesFor(u)
+      .map((i) => `\n    <image:image><image:loc>${SITE_URL}${i}</image:loc></image:image>`)
+      .join('')}</url>`)
     .join('\n')}\n</urlset>\n`,
 );
-console.log(`prerendered ${pages.length} pages + sitemap.xml`);
+for (const u of urls) for (const i of imagesFor(u)) if (!existsSync(join(pub, i))) throw new Error(`sitemap image missing: ${i}`);
+console.log(`prerendered ${pages.length} pages + sitemap.xml (${urls.reduce((n, u) => n + imagesFor(u).length, 0)} images)`);

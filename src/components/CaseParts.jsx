@@ -5,7 +5,7 @@ import { ease, useBlur, SHARP } from './ui.jsx';
 import { initBoardroom } from '../three/boardroom-scene.js';
 import { reduceMotion } from '../lib/smooth.jsx';
 
-export function CaseHero({ crumb, lines, lead, image, children, parent = ['Work', '/#work'], shade = false }) {
+export function CaseHero({ crumb, lines, lead, image, children, parent = ['Work', '/#work'], shade = false, imageAlt = '' }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
@@ -14,7 +14,7 @@ export function CaseHero({ crumb, lines, lead, image, children, parent = ['Work'
     <section className={`cs-hero ${image ? 'has-image' : ''} ${shade ? 'shade' : ''}`} ref={ref}>
       {image && (
         <motion.div className="cs-hero-bg" style={{ y, filter: blur }}>
-          <motion.img src={image} alt="" initial={{ scale: 1.2 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease }} />
+          <motion.img src={image} alt={imageAlt} initial={{ scale: 1.2 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease }} />
         </motion.div>
       )}
       <div className="container">

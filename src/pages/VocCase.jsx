@@ -1,3 +1,4 @@
+import { GALLERY } from '../data/images.js';
 import { usePageMeta } from '../lib/seo.js';
 import { CASE_META } from '../data/pages.js';
 import { CaseHero, NextProject, Boardroom3D } from '../components/CaseParts.jsx';
@@ -50,20 +51,6 @@ const TIMELINE = [
   ['Hybrid VC', 'USB audio between the DSP and PC, with echo cancellation and noise suppression.'],
   ['Handover', 'Live call tests, presets saved to the DSP, staff trained on the iPad.'],
 ];
-const GALLERY = [
-  ['hall-main-screen', 'The chairman’s end, with the 75″ displays live', 'wide'],
-  ['hall-seats-displays', 'Retractable displays raised at every seat'],
-  ['hall-side-angle', 'Side view across the table'],
-  ['rack-programming-1', 'Programming the AV rack'],
-  ['hall-length', 'The full 32 ft table'],
-  ['vc-camera-feed', 'Testing the PTZ camera feed'],
-  ['ceo-podium', 'Sound check at the podium'],
-  ['hall-table-length', 'Displays and microphones ready for a meeting', 'wide'],
-  ['ceo-in-hall', 'Handover day'],
-  ['rack-programming-2', 'Configuring the DSP'],
-  ['install-progress-1', 'Installation in progress'],
-  ['hall-ceiling', 'Ceiling speakers above the seating'],
-];
 const EQUIP = [
   ['Display & distribution', [
     ['MAXHUB E7520C 75″ interactive, built-in PC', 1], ['75″ main displays', 2], ['Motorised retractable table displays', 21],
@@ -95,6 +82,7 @@ export default function VocCase() {
       <CaseHero
         crumb="AV Integration · Smart Boardroom"
         image="/images/project/hall-front.webp"
+        imageAlt="Conference hall at V.O. Chidambaranar Port, Thoothukudi, built by Candrix"
         lines={['Twenty-two seats.', 'One table that', <em key="e">disappears.</em>]}
         lead="We designed, installed and commissioned a complete hybrid-ready conference hall for V.O. Chidambaranar Port Authority, Thoothukudi. Every seat has its own motorised microphone and display, and both fold into the table when the meeting ends."
       />
