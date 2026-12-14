@@ -9,7 +9,7 @@ export const SERVICE_PAGES = [
     key: 'av',
     slug: 'smart-boardrooms-av',
     nav: 'Smart Boardrooms & AV',
-    seoTitle: 'Smart Boardroom & Conference Hall AV, Tamil Nadu | Candrix',
+    seoTitle: 'Smart Boardrooms & AV — Candrix',
     description:
       'Candrix designs, installs and supports smart boardrooms, conference halls and auditoriums in Thoothukudi and across Tamil Nadu: AV integration, video conferencing, motorised mics and displays, DSP tuning and AV over IP.',
     lines: ['Smart boardrooms', '& conference halls.'],
@@ -43,7 +43,7 @@ export const SERVICE_PAGES = [
     key: 'twin',
     slug: 'digital-twins-smart-buildings',
     nav: 'Digital Twins & Smart Buildings',
-    seoTitle: 'Digital Twins, BIM & Smart Buildings, Tamil Nadu | Candrix',
+    seoTitle: 'Digital Twins & Smart Buildings — Candrix',
     description:
       'Candrix builds digital twins of buildings and sites in Tamil Nadu: live 3D models connected to IoT sensors, BIM and 3D visualisation, energy and space analytics, asset maintenance and construction progress in 3D.',
     lines: ['Digital twins', '& smart buildings.'],
@@ -77,7 +77,7 @@ export const SERVICE_PAGES = [
     key: 'soft',
     slug: 'software-erp-mobile-apps',
     nav: 'Software, ERP & Apps',
-    seoTitle: 'Software, ERP & Mobile App Development, Thoothukudi | Candrix',
+    seoTitle: 'Software, ERP & Apps — Candrix',
     description:
       'Candrix builds custom software, ERP systems, mobile apps and websites for businesses in Thoothukudi and across Tamil Nadu, plus UI/UX design and brand identity. GPS attendance ERP and construction platforms already in use.',
     lines: ['Software, ERP', '& mobile apps.'],
@@ -112,7 +112,7 @@ export const SERVICE_PAGES = [
     key: 'infra',
     slug: 'network-it-cloud',
     nav: 'Network, IT & Cloud',
-    seoTitle: 'Network, Wi-Fi, IT & Cloud Services, Thoothukudi | Candrix',
+    seoTitle: 'Network, IT & Cloud — Candrix',
     description:
       'Candrix plans and installs network infrastructure, structured cabling, Wi-Fi, servers and cloud platforms for offices, factories and sites in Thoothukudi and across Tamil Nadu, with technical consulting and annual maintenance.',
     lines: ['Network, IT', '& cloud.'],

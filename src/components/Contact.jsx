@@ -76,7 +76,7 @@ export default function Contact() {
           </div>
           <div>
             <span>Office</span>
-            <p>24B, T.R. Naidu Street, Thoothukudi 628002, Tamil Nadu, India</p>
+            <p>Thoothukudi, Tamil Nadu, India</p>
           </div>
         </Reveal>
       </div>

@@ -17,9 +17,7 @@ export default function Footer() {
             <img className="footer-logo" src="/brand/candrix-logo-full.svg" alt="Candrix — Engineering Smarter Spaces" />
             <p>Smart spaces, connected buildings and the software that runs them.</p>
             <p className="footer-addr">
-              24B, T.R. Naidu Street,
-              <br />
-              Thoothukudi 628002, Tamil Nadu
+              Thoothukudi, Tamil Nadu
             </p>
           </div>
           <div>
