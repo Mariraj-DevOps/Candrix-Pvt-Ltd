@@ -12,7 +12,7 @@ function setMeta(selector, attr, value) {
 }
 
 /** Per-page title, description and canonical URL (Google reads these after rendering). */
-export function usePageMeta({ title, description, path = '/' } = {}) {
+export function usePageMeta({ title, description, path = '/', image } = {}) {
   useEffect(() => {
     const t = title || DEFAULT.title;
     const d = description || DEFAULT.description;
@@ -23,5 +23,11 @@ export function usePageMeta({ title, description, path = '/' } = {}) {
     setMeta('meta[property="og:title"]', 'content', t);
     setMeta('meta[property="og:description"]', 'content', d);
     setMeta('meta[property="og:url"]', 'content', url);
-  }, [title, description, path]);
+    setMeta('meta[name="twitter:title"]', 'content', t);
+    setMeta('meta[name="twitter:description"]', 'content', d);
+    if (image) {
+      setMeta('meta[property="og:image"]', 'content', SITE + image);
+      setMeta('meta[name="twitter:image"]', 'content', SITE + image);
+    }
+  }, [title, description, path, image]);
 }

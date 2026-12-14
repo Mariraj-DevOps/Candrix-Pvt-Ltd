@@ -26,6 +26,7 @@ app.get('/api/version', (_req, res) => {
 const noCache = (res) => res.set('Cache-Control', 'no-cache, must-revalidate');
 app.use('/assets', express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '1y' }));
 app.use(express.static(dist, {
+  extensions: ['html'], // /services/x -> services/x.html, as on Vercel
   index: false,
   maxAge: '1h',
   setHeaders: (res, file) => { if (file.endsWith('.html')) noCache(res); },

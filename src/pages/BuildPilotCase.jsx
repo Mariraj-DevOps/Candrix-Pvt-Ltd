@@ -1,4 +1,5 @@
 import { usePageMeta } from '../lib/seo.js';
+import { CASE_META } from '../data/pages.js';
 import ProductCase from './ProductCase.jsx';
 
 const B = '/images/screens/buildpilot/';
@@ -46,10 +47,6 @@ const BP = {
 };
 
 export default function BuildPilotCase() {
-  usePageMeta({
-    path: '/work/buildpilot-ai-stock',
-    title: 'BuildPilot: Construction Planning, Site Stock & AI Buying Plan | Candrix',
-    description: 'BuildPilot by Candrix plans construction work, tracks stock on every site and tells the team what to buy and when, with an AI assistant on every screen. Works offline on the phone.',
-  });
+  usePageMeta({ path: '/work/buildpilot-ai-stock', ...CASE_META['/work/buildpilot-ai-stock'] });
   return <ProductCase d={BP} />;
 }

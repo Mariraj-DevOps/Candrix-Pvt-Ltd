@@ -26,7 +26,7 @@ export default function Nav() {
 
   // scroll-spy: highlight the section currently in the middle of the screen
   useEffect(() => {
-    if (pathname !== '/') { setActive('work'); return; }
+    if (pathname !== '/') { setActive(pathname.startsWith('/services/') ? 'services' : 'work'); return; }
     let io;
     const t = setTimeout(() => {
       io = new IntersectionObserver(

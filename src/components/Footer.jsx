@@ -1,3 +1,4 @@
+import { SERVICE_PAGES } from '../data/services.js';
 import { Link } from 'react-router-dom';
 import BuddyStage from '../three/buddy/BuddyStage.jsx';
 
@@ -24,10 +25,7 @@ export default function Footer() {
           <div>
             <h5>Practices</h5>
             <ul>
-              <li><Link to="/#services">Smart Spaces &amp; AV</Link></li>
-              <li><Link to="/#services">Digital Twins</Link></li>
-              <li><Link to="/#services">Software &amp; Apps</Link></li>
-              <li><Link to="/#services">Infrastructure &amp; Cloud</Link></li>
+              {SERVICE_PAGES.map((s) => <li key={s.key}><Link to={s.path}>{s.nav}</Link></li>)}
             </ul>
           </div>
           <div>

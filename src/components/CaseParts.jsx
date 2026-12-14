@@ -5,13 +5,13 @@ import { ease, useBlur, SHARP } from './ui.jsx';
 import { initBoardroom } from '../three/boardroom-scene.js';
 import { reduceMotion } from '../lib/smooth.jsx';
 
-export function CaseHero({ crumb, lines, lead, image, children }) {
+export function CaseHero({ crumb, lines, lead, image, children, parent = ['Work', '/#work'], shade = false }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
   const blur = useBlur(scrollYProgress, [0, 1], [0, 10]);
   return (
-    <section className={`cs-hero ${image ? 'has-image' : ''}`} ref={ref}>
+    <section className={`cs-hero ${image ? 'has-image' : ''} ${shade ? 'shade' : ''}`} ref={ref}>
       {image && (
         <motion.div className="cs-hero-bg" style={{ y, filter: blur }}>
           <motion.img src={image} alt="" initial={{ scale: 1.2 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease }} />
@@ -19,7 +19,7 @@ export function CaseHero({ crumb, lines, lead, image, children }) {
       )}
       <div className="container">
         <motion.div className="breadcrumb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-          <Link to="/#work">Work</Link> <span>/</span> <span>{crumb}</span>
+          <Link to={parent[1]}>{parent[0]}</Link> <span>/</span> <span>{crumb}</span>
         </motion.div>
         <h1 className="display-xl">
           {lines.map((l, i) => (
@@ -39,10 +39,10 @@ export function CaseHero({ crumb, lines, lead, image, children }) {
   );
 }
 
-export function NextProject({ to, title }) {
+export function NextProject({ to, title, label = 'Next project' }) {
   return (
     <Link className="next-project" to={to}>
-      <span>Next project</span>
+      <span>{label}</span>
       <h2 className="display-l">{title} →</h2>
     </Link>
   );

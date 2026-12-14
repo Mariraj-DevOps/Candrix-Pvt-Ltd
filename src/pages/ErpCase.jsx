@@ -1,4 +1,5 @@
 import { usePageMeta } from '../lib/seo.js';
+import { CASE_META } from '../data/pages.js';
 import ProductCase from './ProductCase.jsx';
 
 const E = '/images/screens/erp/';
@@ -46,10 +47,6 @@ const ERP = {
 };
 
 export default function ErpCase() {
-  usePageMeta({
-    path: '/work/geo-attendance-erp',
-    title: 'GPS Geofence Attendance ERP for Construction & Solar Crews | Candrix',
-    description: 'A workforce ERP built by Candrix: site crews check in from their phones inside a GPS geofence, supervisors see every site live, and the same data runs weekly wages, advances and reports.',
-  });
+  usePageMeta({ path: '/work/geo-attendance-erp', ...CASE_META['/work/geo-attendance-erp'] });
   return <ProductCase d={ERP} />;
 }

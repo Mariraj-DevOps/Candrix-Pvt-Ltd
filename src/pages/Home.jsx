@@ -1,4 +1,5 @@
 import { usePageMeta } from '../lib/seo.js';
+import { HOME_META } from '../data/pages.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -6,6 +7,8 @@ import HeroHolo from '../three/HeroHolo.jsx';
 import Services from '../components/Services.jsx';
 import Leadership from '../components/Leadership.jsx';
 import Contact from '../components/Contact.jsx';
+import Faq from '../components/Faq.jsx';
+import { GENERAL_FAQ } from '../data/services.js';
 import { Reveal, SplitLines, Stage, DuoDoors, Counter, DeviceMockup, Arrow, ease } from '../components/ui.jsx';
 import { HERO_STATS, MARQUEE, WORK, PROCESS, WHY } from '../data/content.js';
 import { useLenis, scrollToId, reduceMotion } from '../lib/smooth.jsx';
@@ -136,7 +139,7 @@ function Manifesto() {
   );
 }
 
-function WorkCard({ w, i }) {
+export function WorkCard({ w, i }) {
   return (
     <Reveal className={`work-card ${w.image ? 'is-photo' : 'is-app'}`} delay={i * 0.05}>
       <Link to={w.to} className="work-link">
@@ -174,7 +177,7 @@ function Work() {
   );
 }
 
-function Approach() {
+export function Approach() {
   return (
     <div className="container">
       <div className="section-head">
@@ -203,7 +206,7 @@ function Approach() {
 }
 
 export default function Home() {
-  usePageMeta();
+  usePageMeta(HOME_META);
   return (
     <>
       <Hero />
@@ -223,6 +226,9 @@ export default function Home() {
       </Stage>
       <Stage id="leadership" tone="champagne">
         <Leadership />
+      </Stage>
+      <Stage id="faq" tone="ivory">
+        <Faq items={GENERAL_FAQ} lines={['Good questions,', 'straight answers.']} />
       </Stage>
       <Stage id="contact" tone="forest">
         <Contact />

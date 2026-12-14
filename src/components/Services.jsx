@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { PRACTICES } from '../data/content.js';
+import { servicePage } from '../data/services.js';
 import PracticeVisual from './PracticeVisuals.jsx';
 import Icon from './Icons.jsx';
-import { Reveal, SplitLines, useBlur, SHARP } from './ui.jsx';
+import { Reveal, SplitLines, useBlur, SHARP, Arrow } from './ui.jsx';
 import { reduceMotion } from '../lib/smooth.jsx';
 
 /** Pre-fill the contact form with a service and glide down to it. */
@@ -60,6 +62,7 @@ function PracticeCard({ p, index, total }) {
               </li>
             ))}
           </ul>
+          <Link className="link-arrow practice-more" to={servicePage(p.key).path}>Explore {p.title} <Arrow /></Link>
         </div>
         <div className="practice-visual">
           <PracticeVisual kind={p.visual} />
