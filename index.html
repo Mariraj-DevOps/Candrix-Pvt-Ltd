@@ -16,11 +16,17 @@
     <link rel="manifest" href="/site.webmanifest" />
     <style>
       /* plain-HTML copy of the page for search engines and link previews; React replaces it on start */
-      .prerender { max-width: 860px; margin: 0 auto; padding: 120px 24px 80px; font: 16px/1.6 system-ui, sans-serif; color: #303c37; opacity: 0; animation: prerender-in 0.4s 2.5s forwards; }
+      .prerender { max-width: 860px; margin: 0 auto; padding: 120px 24px 80px; font: 16px/1.6 system-ui, sans-serif; color: #303c37; opacity: 0; animation: prerender-in 0.4s 12s forwards; }
       .prerender nav { font-size: 14px; margin-bottom: 32px; }
       .prerender a { color: #8a6a3f; }
       .prerender h1 { font-size: 40px; line-height: 1.15; }
       @keyframes prerender-in { to { opacity: 1; } }
+      /* a loader over the pre-built page until the app takes over (the app replaces .prerender, which ends it);
+         if the app never loads, the plain page shows after 12s, and at once when JavaScript is off */
+      #root:has(> .prerender)::before { content: ''; position: fixed; inset: 0; z-index: 95; background: radial-gradient(900px 640px at 50% 45%, #fffdf8, #f4ead8 55%, #e6d6b9); animation: boot-out 0.4s 12s forwards; }
+      #root:has(> .prerender)::after { content: ''; position: fixed; left: 50%; top: 50%; z-index: 96; width: 52px; height: 52px; margin: -26px 0 0 -26px; box-sizing: border-box; border-radius: 50%; border: 2px solid rgba(138, 106, 63, 0.14); border-top-color: #b8925f; border-right-color: #dabe96; animation: boot-spin 0.9s linear infinite, boot-out 0.4s 12s forwards; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @keyframes boot-out { to { opacity: 0; visibility: hidden; } }
     </style>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Candrix" />
@@ -173,6 +179,7 @@
   ]
 }
     </script>
+    <noscript><style>.prerender { opacity: 1 !important; animation: none !important; } #root:has(> .prerender)::before, #root:has(> .prerender)::after { display: none !important; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>
