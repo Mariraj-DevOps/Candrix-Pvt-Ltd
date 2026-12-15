@@ -51,6 +51,23 @@ const IMAGES = {
 for (const sp of SERVICE_PAGES) IMAGES[sp.path] = [sp.image];
 const imagesFor = (path) => [...new Set((IMAGES[path] || []).map(full))];
 
+// Videos, described for Google (structured data on the page and an entry in the sitemap)
+const VIDEOS = {
+  '/work/voc-port-conference-hall': [{
+    name: 'Installing the V.O.C. Port conference hall, Thoothukudi',
+    description: 'The Candrix team installing and commissioning the 22-seat smart conference hall at V.O. Chidambaranar Port Authority, Thoothukudi: retractable seat displays and microphones, AV rack programming and live call tests.',
+    contentUrl: '/media/install-reel-v2.mp4',
+    thumbnailUrl: '/images/project/install-reel-poster.webp',
+    uploadDate: '2026-12-09T00:00:00+05:30',
+    seconds: 8,
+  }],
+};
+const videoLd = (v) => ({
+  '@type': 'VideoObject', name: v.name, description: v.description,
+  contentUrl: SITE_URL + v.contentUrl, thumbnailUrl: [SITE_URL + v.thumbnailUrl],
+  uploadDate: v.uploadDate, duration: `PT${v.seconds}S`, publisher: ORG,
+});
+
 const pages = [];
 
 // home
@@ -73,7 +90,7 @@ for (const w of WORK) {
   const m = CASE_META[w.to];
   pages.push({
     path: w.to, ...m,
-    ld: [crumbs([['Home', '/'], ['Work', '/#work'], [w.title, w.to]])],
+    ld: [crumbs([['Home', '/'], ['Work', '/#work'], [w.title, w.to]]), ...(VIDEOS[w.to] || []).map(videoLd)],
     body: `<h1>${esc(w.title)}</h1><p>${esc(m.description)}</p><p>${esc(w.text)}</p><ul>${w.facts.map(([a, b]) => `<li>${esc(a)} ${esc(b)}</li>`).join('')}</ul>`,
   });
 }
@@ -140,9 +157,11 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [...pages.map((p) => p.path), '/company-profile.html'];
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls
     .map((u) => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${today}</lastmod><priority>${u === '/' ? '1.0' : u.startsWith('/services/') ? '0.9' : '0.7'}</priority>${imagesFor(u)
       .map((i) => `\n    <image:image><image:loc>${SITE_URL}${i}</image:loc></image:image>`)
+      .join('')}${(VIDEOS[u] || [])
+      .map((v) => `\n    <video:video><video:thumbnail_loc>${SITE_URL}${v.thumbnailUrl}</video:thumbnail_loc><video:title>${esc(v.name)}</video:title><video:description>${esc(v.description)}</video:description><video:content_loc>${SITE_URL}${v.contentUrl}</video:content_loc><video:duration>${v.seconds}</video:duration><video:publication_date>${v.uploadDate}</video:publication_date></video:video>`)
       .join('')}</url>`)
     .join('\n')}\n</urlset>\n`,
 );
