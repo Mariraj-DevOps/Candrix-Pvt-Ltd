@@ -1,3 +1,4 @@
+import { LEADERS } from '../data/content.js';
 import { SERVICE_PAGES } from '../data/services.js';
 import { Link } from 'react-router-dom';
 import BuddyStage from '../three/buddy/BuddyStage.jsx';
@@ -19,6 +20,11 @@ export default function Footer() {
             <p className="footer-addr">
               Thoothukudi, Tamil Nadu
             </p>
+            <ul className="footer-founders">
+              {LEADERS.map((l) => (
+                <li key={l.name}><a href={l.portfolio} target="_blank" rel="noopener">{l.name}</a>, {l.role}</li>
+              ))}
+            </ul>
           </div>
           <div>
             <h5>Practices</h5>

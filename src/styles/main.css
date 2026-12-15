@@ -748,3 +748,5 @@ html.intro-running:not(.intro-done):not(.intro-flying) .nav { opacity: 0; }
 /* light pictures (drawings, screenshots) behind a hero headline get a deeper, tinted shade */
 .cs-hero.shade .cs-hero-bg img { filter: saturate(0.6); }
 .cs-hero.shade .cs-hero-bg::after { background: linear-gradient(180deg, rgba(13, 19, 17, 0.72), rgba(20, 30, 26, 0.7) 40%, rgba(13, 19, 17, 0.95)); }
+.footer ul.footer-founders { margin-top: 18px; gap: 6px; font-size: 14px; color: var(--muted); }
+.footer-founders a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(159, 125, 82, 0.4); text-underline-offset: 3px; }
