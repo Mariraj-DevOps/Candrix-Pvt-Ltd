@@ -181,9 +181,9 @@ export default function VocCase() {
             <SplitLines className="display-m" lines={['During and after.']} />
           </div>
           <div className="gallery">
-            {GALLERY.map(([f, cap, w], i) => (
+            {GALLERY.map(([f, cap, w, alt], i) => (
               <Reveal as="figure" key={f} className={w || ''} delay={(i % 3) * 0.06}>
-                <img src={`/images/project/${f}-800.webp`} alt={cap} loading="lazy" onClick={() => zoom(`/images/project/${f}.webp`)} />
+                <img src={`/images/project/${f}-800.webp`} alt={alt || cap} loading="lazy" onClick={() => zoom(`/images/project/${f}.webp`)} />
                 <figcaption>{cap}</figcaption>
               </Reveal>
             ))}
