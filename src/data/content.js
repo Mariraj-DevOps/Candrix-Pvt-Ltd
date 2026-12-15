@@ -145,7 +145,7 @@ export const LEADERS = [
     buddy: 'candy', // her 3D character, also on her portfolio
     buddySeat: [0.79, 0.595], // where it sits on the photo (her shoulder), as fractions of the picture
     quote: 'A room should feel effortless to the people in it. All the engineering is there so that nobody has to think about it.',
-    bio: 'A Computer Science graduate who leads Candrix’s strategy, client relationships and project delivery. She was on site through the installation and commissioning of the V.O.C. Port conference hall, from rack programming to the final live call tests. Her background is in full-stack development and data: React, Node.js and PostgreSQL, Python, and analytics with Power BI and Tableau.',
+    bio: 'Subashini founded Candrix to put rooms, buildings and the software that runs them under one accountable team. She sets the company’s direction, leads every client relationship and owns delivery from the first site visit to handover. On the V.O.C. Port conference hall she was on site through installation, programming and the final live call tests. Her grounding in software and data lets her speak to the boardroom and the engineers in the same meeting.',
     email: 'subashini@candrix.org',
     phone: '+91 80565 76125',
     tel: '+918056576125',
@@ -160,7 +160,7 @@ export const LEADERS = [
     buddy: 'mari', // his 3D character, also on his portfolio
     buddySeat: [0.76, 0.6], // where it sits on the photo (his shoulder), as fractions of the picture
     quote: 'We build the network, the room and the software ourselves, so every part fits together.',
-    bio: 'A Computer Science graduate who runs operations and engineering across AV, networking and software, and leads the product team behind the GPS attendance ERP and the BuildPilot construction platform. He works across full-stack development (React, Node.js, PostgreSQL) and cloud and DevOps (AWS, Docker, Kubernetes, Terraform).',
+    bio: 'Mariraj runs operations and engineering across AV, networking and software, and leads the product team behind the GPS attendance ERP and the BuildPilot construction platform. He works across full-stack development (React, Node.js, PostgreSQL) and cloud and DevOps (AWS, Docker, Kubernetes, Terraform).',
     email: 'mariraj@candrix.org',
     phone: '+91 63810 73542',
     tel: '+916381073542',
