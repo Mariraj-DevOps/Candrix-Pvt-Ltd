@@ -51,6 +51,12 @@ const TIMELINE = [
   ['Hybrid VC', 'USB audio between the DSP and PC, with echo cancellation and noise suppression.'],
   ['Handover', 'Live call tests, presets saved to the DSP, staff trained on the iPad.'],
 ];
+const IN_ACTION = [
+  ['Seat displays', 'Motorised screens rise at all 22 seats when the meeting starts and fold flush when it ends.'],
+  ['Microphones', 'A retractable microphone at every seat, ready the moment someone speaks.'],
+  ['75″ interactive screen', 'Wireless sharing, notes and the video call on the main wall.'],
+  ['Conference camera', 'A PTZ camera that follows the speaker, so remote attendees see who is talking.'],
+];
 const EQUIP = [
   ['Display & distribution', [
     ['MAXHUB E7520C 75″ interactive, built-in PC', 1], ['75″ main displays', 2], ['Motorised retractable table displays', 21],
@@ -134,6 +140,28 @@ export default function VocCase() {
                 <p>{p}</p>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </Stage>
+
+      <Stage tone="dark">
+        <div className="container video-split is-flipped">
+          <Reveal className="video-frame">
+            <InViewVideo
+              src="/media/hall-in-action.mp4"
+              poster="/images/project/hall-in-action-poster.webp"
+              preload="none"
+              aria-label="The finished V.O.C. Port conference hall: seat displays rising from the table, the 75-inch screen and the conference camera"
+            />
+          </Reveal>
+          <div>
+            <Reveal as="span" className="eyebrow">The hall in action</Reveal>
+            <SplitLines className="display-m" lines={['Every screen rises.', 'Every seat is ready.']} />
+            <ol className="timeline">
+              {IN_ACTION.map(([h, p], i) => (
+                <Reveal as="li" key={h} delay={(i % 2) * 0.06}><h4>{h}</h4><p>{p}</p></Reveal>
+              ))}
+            </ol>
           </div>
         </div>
       </Stage>

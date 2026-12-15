@@ -43,7 +43,7 @@ const IMAGES = {
   ],
   '/work/voc-port-conference-hall': [
     '/images/project/hall-front.webp', ...GALLERY.map(([f]) => `/images/project/${f}.webp`),
-    '/images/project/layout-plan.webp', '/images/project/sld-diagram.webp', '/images/project/install-reel-poster.webp',
+    '/images/project/layout-plan.webp', '/images/project/sld-diagram.webp', '/images/project/install-reel-poster.webp', '/images/project/hall-in-action-poster.webp',
   ],
   '/work/geo-attendance-erp': [`${E}desktop-dashboard.webp`, ...ERP_PHONES.map(([x]) => x), ...ERP_SHOTS.map(([x]) => x)],
   '/work/buildpilot-ai-stock': [`${B}desktop-home-dashboard.webp`, ...BP_PHONES.map(([x]) => x), ...BP_SHOTS.map(([x]) => x)],
@@ -60,6 +60,13 @@ const VIDEOS = {
     thumbnailUrl: '/images/project/install-reel-poster.webp',
     uploadDate: '2026-12-09T00:00:00+05:30',
     seconds: 8,
+  }, {
+    name: 'The finished V.O.C. Port conference hall in action, Thoothukudi',
+    description: 'The smart conference hall Candrix built at V.O. Chidambaranar Port Authority, Thoothukudi: motorised displays rising at all 22 seats, retractable microphones, the 75-inch interactive screen and the PTZ conference camera.',
+    contentUrl: '/media/hall-in-action.mp4',
+    thumbnailUrl: '/images/project/hall-in-action-poster.webp',
+    uploadDate: '2026-12-15T00:00:00+05:30',
+    seconds: 27,
   }],
 };
 const videoLd = (v) => ({
