@@ -20,6 +20,7 @@ export default function Footer() {
             <p className="footer-addr">
               Thoothukudi, Tamil Nadu
             </p>
+            <p className="footer-udyam">MSME registered (Udyam)<br /><span>UDYAM-TN-26-0108363</span></p>
             <ul className="footer-founders">
               {LEADERS.map((l) => (
                 <li key={l.name}><a href={l.portfolio} target="_blank" rel="noopener">{l.name}</a>, {l.role}</li>
